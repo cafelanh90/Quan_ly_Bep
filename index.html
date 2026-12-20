@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bếp Việt — Quản lý Nguyên liệu & Công thức</title>
+  <title>Bếp Việt — Quản lý Nguyên liệu, Công thức & Đi chợ thông minh</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- Tailwind Config with Sage/Olive Theme -->
+  <!-- Tailwind Config: Warm Sage / Olive Kitchen Theme -->
   <script>
     tailwind.config = {
       theme: {
@@ -42,18 +42,9 @@
       color: #263020;
       -webkit-tap-highlight-color: transparent;
     }
-    /* Custom scrollbar for horizontal filter pills */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-    /* Smooth tab transitions */
-    .tab-content {
-      animation: fadeIn 0.2s ease-out;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .tab-content { animation: fadeIn 0.18s ease-out; }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
@@ -66,34 +57,36 @@
   <header class="bg-white border-b border-sage-200 sticky top-0 z-30 shadow-sm">
     <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
       <!-- Brand -->
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-9 h-9 rounded-xl bg-sage-600 text-white flex items-center justify-center shadow-sm shrink-0">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
           </svg>
         </div>
-        <div>
-          <h1 class="text-base sm:text-lg font-bold text-sage-900 leading-tight">Bếp Việt</h1>
-          <p class="text-[11px] sm:text-xs text-sage-600">Quản lý nguyên liệu & công thức</p>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold text-sage-900 leading-tight truncate">Bếp Việt</h1>
+          <p class="text-[11px] sm:text-xs text-sage-600 truncate">Kho · Món sắp làm · Đi chợ thông minh</p>
         </div>
       </div>
 
       <!-- Desktop Navigation -->
       <nav class="hidden md:flex items-center bg-sage-50 p-1 rounded-xl border border-sage-200">
-        <button onclick="switchTab('pantry')" id="desk-tab-pantry" class="nav-btn-desk px-4 py-1.5 rounded-lg text-sm font-semibold transition-all">
-          Kho nguyên liệu
+        <button onclick="switchTab('pantry')" id="desk-tab-pantry" class="px-4 py-1.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5">
+          <span>Kho nguyên liệu</span>
+          <span id="desk-pantry-badge" class="px-1.5 py-0.5 text-[11px] font-bold bg-emerald-100 text-emerald-800 rounded-full leading-none">0</span>
         </button>
-        <button onclick="switchTab('recipes')" id="desk-tab-recipes" class="nav-btn-desk px-4 py-1.5 rounded-lg text-sm font-semibold transition-all">
-          Sổ công thức
+        <button onclick="switchTab('recipes')" id="desk-tab-recipes" class="px-4 py-1.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5">
+          <span>Sổ công thức</span>
+          <span id="desk-plan-badge" class="hidden px-1.5 py-0.5 text-[11px] font-bold bg-sage-700 text-white rounded-full leading-none">0</span>
         </button>
-        <button onclick="switchTab('shopping')" id="desk-tab-shopping" class="nav-btn-desk px-4 py-1.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5">
+        <button onclick="switchTab('shopping')" id="desk-tab-shopping" class="px-4 py-1.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5">
           <span>Đi chợ</span>
-          <span id="desk-badge" class="hidden px-1.5 py-0.5 text-[11px] font-bold bg-red-500 text-white rounded-full leading-none">0</span>
+          <span id="desk-shop-badge" class="hidden px-1.5 py-0.5 text-[11px] font-bold bg-red-500 text-white rounded-full leading-none">0</span>
         </button>
       </nav>
 
-      <!-- Backup / Data Actions -->
-      <div class="flex items-center gap-1.5">
+      <!-- Backup / Reset Actions -->
+      <div class="flex items-center gap-1.5 shrink-0">
         <button onclick="exportJSON()" title="Xuất file sao lưu JSON" class="p-2 rounded-lg bg-sage-50 hover:bg-sage-100 text-sage-700 border border-sage-200 transition flex items-center gap-1 text-xs font-medium">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
@@ -121,7 +114,7 @@
 
     <!-- ==================== TAB 1: KHO NGUYÊN LIỆU ==================== -->
     <section id="tab-pantry" class="tab-content space-y-4">
-      <!-- Top Controls: Search + Add Button -->
+      <!-- Top Controls -->
       <div class="flex flex-col sm:flex-row gap-2.5">
         <div class="relative flex-1">
           <svg class="w-4 h-4 text-sage-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -137,19 +130,29 @@
         </button>
       </div>
 
-      <!-- Status Summary / Filter Pills -->
-      <div class="flex flex-wrap items-center gap-2">
-        <button onclick="setStatusFilter('all')" id="st-all" class="status-pill px-3 py-1.5 rounded-full text-xs font-semibold border transition"></button>
-        <button onclick="setStatusFilter('Còn')" id="st-con" class="status-pill px-3 py-1.5 rounded-full text-xs font-semibold border transition"></button>
-        <button onclick="setStatusFilter('Sắp hết')" id="st-sap" class="status-pill px-3 py-1.5 rounded-full text-xs font-semibold border transition"></button>
-        <button onclick="setStatusFilter('Hết - Cần mua')" id="st-het" class="status-pill px-3 py-1.5 rounded-full text-xs font-semibold border transition"></button>
+      <!-- Bulk Actions + Stock Filter -->
+      <div class="bg-white rounded-2xl border border-sage-200 p-3.5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="setStockFilter('all')" id="sf-all" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition"></button>
+          <button onclick="setStockFilter('in')" id="sf-in" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition"></button>
+          <button onclick="setStockFilter('out')" id="sf-out" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition"></button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="setAllStock(false)" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-semibold transition">
+            Đặt lại tất cả = Hết
+          </button>
+          <button onclick="setAllStock(true)" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold transition">
+            Đánh dấu tất cả = Còn
+          </button>
+        </div>
       </div>
 
-      <!-- Category Horizontal Scroll Filter -->
+      <!-- Group Horizontal Scroll Filter -->
       <div id="category-filters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
 
-      <!-- Hint -->
-      <p class="text-xs text-sage-600">Chạm vào nhãn trạng thái bên phải mỗi món để đổi nhanh: <span class="font-semibold text-emerald-700">Còn</span> → <span class="font-semibold text-amber-700">Sắp hết</span> → <span class="font-semibold text-red-700">Hết - Cần mua</span>.</p>
+      <p class="text-xs text-sage-600">
+        Mặc định toàn bộ kho là <span class="font-semibold text-red-700">Hết</span>. Chỉ cần <strong>1 chạm</strong> vào nút bên phải để bật <span class="font-semibold text-emerald-700">Còn</span> (hoặc nhập số lượng tùy chọn).
+      </p>
 
       <!-- Ingredient List -->
       <div id="pantry-list" class="space-y-4"></div>
@@ -157,11 +160,14 @@
 
     <!-- ==================== TAB 2: SỔ CÔNG THỨC ==================== -->
     <section id="tab-recipes" class="tab-content hidden space-y-4">
-      <!-- Recipe Selector Bar + Add Recipe -->
+      <!-- Meal Plan / Cook Queue Banner -->
+      <div id="meal-plan-panel" class="bg-white rounded-2xl border border-sage-300 p-4 shadow-sm space-y-3"></div>
+
+      <!-- Header + Add Recipe -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div>
           <h2 class="text-lg font-bold text-sage-900">Sổ công thức Bếp Việt</h2>
-          <p class="text-xs text-sage-600">Lọc theo loại món, thời gian nấu & tự động nhân tỷ lệ nguyên liệu</p>
+          <p class="text-xs text-sage-600">Chọn "Món sắp làm" để hệ thống tự đối chiếu kho & lập danh sách đi chợ</p>
         </div>
         <button onclick="openRecipeModal()" class="px-4 py-2 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-sm font-semibold shadow-sm transition flex items-center justify-center gap-1.5 shrink-0">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -171,18 +177,16 @@
         </button>
       </div>
 
-      <!-- Search Bar -->
+      <!-- Search -->
       <div class="relative">
         <svg class="w-4 h-4 text-sage-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
         </svg>
-        <input type="text" id="recipe-search" oninput="renderRecipes()" placeholder="Tìm tên món hoặc nguyên liệu (ví dụ: thịt kho, canh chua, gà...)" class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-sage-200 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500 shadow-sm">
+        <input type="text" id="recipe-search" oninput="renderRecipes()" placeholder="Tìm tên món hoặc nguyên liệu (ví dụ: thịt kho, canh chua, chả...)" class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-sage-200 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500 shadow-sm">
       </div>
 
-      <!-- Recipe Category Filters -->
+      <!-- Category & Time Filters -->
       <div id="recipe-category-filters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
-
-      <!-- Prep Time Filters -->
       <div class="flex flex-wrap items-center gap-1.5">
         <span class="text-xs font-semibold text-sage-600 mr-1">⏱ Thời gian:</span>
         <button onclick="setRecipeTimeFilter('all')" id="rt-all" class="px-3 py-1 rounded-full text-xs font-semibold border transition"></button>
@@ -198,37 +202,50 @@
       <div id="recipe-detail" class="bg-white rounded-2xl border border-sage-200 shadow-sm overflow-hidden"></div>
     </section>
 
-    <!-- ==================== TAB 3: ĐI CHỢ ==================== -->
+    <!-- ==================== TAB 3: ĐI CHỢ THÔNG MINH ==================== -->
     <section id="tab-shopping" class="tab-content hidden space-y-4">
       <div class="bg-white rounded-2xl border border-sage-200 p-4 shadow-sm space-y-3">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
           <div>
-            <h2 class="text-lg font-bold text-sage-900">Danh sách đi chợ</h2>
-            <p class="text-xs text-sage-600" id="shopping-subtitle">Tự động tổng hợp các món cần mua từ kho nguyên liệu</p>
+            <h2 class="text-lg font-bold text-sage-900">Danh sách đi chợ thông minh</h2>
+            <p class="text-xs text-sage-600" id="shopping-subtitle">Chỉ gom nguyên liệu từ các món đang chọn trong "Món sắp làm" và đối chiếu với kho</p>
           </div>
-          <label class="flex items-center gap-2 text-xs font-medium text-sage-800 bg-sage-50 px-3 py-2 rounded-xl border border-sage-200 cursor-pointer select-none w-fit">
-            <input type="checkbox" id="include-low-stock" onchange="renderShopping()" class="w-4 h-4 rounded text-sage-600 focus:ring-sage-500">
-            <span>Hiện kèm món "Sắp hết"</span>
-          </label>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="flex items-center gap-2 text-xs font-medium text-sage-800 bg-sage-50 px-3 py-2 rounded-xl border border-sage-200 cursor-pointer select-none">
+              <input type="checkbox" id="show-in-stock" onchange="renderShopping()" class="w-4 h-4 rounded text-sage-600 focus:ring-sage-500">
+              <span>Hiện món "Đã có trong kho"</span>
+            </label>
+            <label class="flex items-center gap-2 text-xs font-medium text-sage-800 bg-sage-50 px-3 py-2 rounded-xl border border-sage-200 cursor-pointer select-none">
+              <input type="checkbox" id="show-all-out-stock" onchange="renderShopping()" class="w-4 h-4 rounded text-sage-600 focus:ring-sage-500">
+              <span>Xem toàn bộ món Hết trong kho</span>
+            </label>
+          </div>
         </div>
+
+        <!-- Selected Meal Plan Chips on Shopping Tab -->
+        <div id="shopping-meal-plan" class="pt-1"></div>
 
         <div class="flex flex-wrap gap-2 pt-1">
           <button onclick="copyShoppingList()" class="px-4 py-2 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
             </svg>
-            Sao chép gửi tin nhắn / Zalo
+            Sao chép danh sách (Zalo)
           </button>
-          <button onclick="markAllBought()" class="px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-            </svg>
-            Đánh dấu đã mua hết (chuyển về Còn)
-          </button>
-        </div>
+          <button onclick="markBoughtToStock()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5">
+      <!-- Recipe Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div id="recipe-count-label" class="text-xs font-semibold text-sage-600"></div>
+        <button onclick="collapseAllRecipes()" id="collapse-all-btn" class="hidden px-3 py-1.5 rounded-xl bg-white hover:bg-sage-50 text-sage-700 border border-sage-200 text-xs font-semibold transition">
+          Thu gọn tất cả
+        </button>
       </div>
 
-      <div id="shopping-list" class="space-y-4"></div>
+      <!-- Meal Plan Panel (Món sắp làm) -->
+      <div id="meal-plan-panel" class="bg-white rounded-2xl border border-sage-200 shadow-sm overflow-hidden"></div>
+
+      <!-- Full Collapsible Recipe List -->
+      <div id="recipe-list" class="space-y-2.5"></div>
     </section>
 
   </main>
@@ -236,24 +253,30 @@
   <!-- Mobile Bottom Navigation -->
   <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-sage-200 z-30 shadow-[0_-2px_10px_rgba(0,0,0,0.04)]">
     <div class="grid grid-cols-3 h-16">
-      <button onclick="switchTab('pantry')" id="mob-tab-pantry" class="nav-btn-mob flex flex-col items-center justify-center gap-1 text-xs font-medium transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
-        </svg>
+      <button onclick="switchTab('pantry')" id="mob-tab-pantry" class="flex flex-col items-center justify-center gap-1 text-xs font-medium transition">
+        <div class="relative">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+          </svg>
+          <span id="mob-pantry-badge" class="hidden absolute -top-1.5 -right-3 min-w-[17px] h-[17px] px-1 text-[10px] font-bold bg-emerald-600 text-white rounded-full flex items-center justify-center leading-none">0</span>
+        </div>
         <span>Kho nguyên liệu</span>
       </button>
-      <button onclick="switchTab('recipes')" id="mob-tab-recipes" class="nav-btn-mob flex flex-col items-center justify-center gap-1 text-xs font-medium transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
-        </svg>
+      <button onclick="switchTab('recipes')" id="mob-tab-recipes" class="flex flex-col items-center justify-center gap-1 text-xs font-medium transition">
+        <div class="relative">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          </svg>
+          <span id="mob-plan-badge" class="hidden absolute -top-1.5 -right-3 min-w-[17px] h-[17px] px-1 text-[10px] font-bold bg-sage-700 text-white rounded-full flex items-center justify-center leading-none">0</span>
+        </div>
         <span>Sổ công thức</span>
       </button>
-      <button onclick="switchTab('shopping')" id="mob-tab-shopping" class="nav-btn-mob flex flex-col items-center justify-center gap-1 text-xs font-medium transition relative">
+      <button onclick="switchTab('shopping')" id="mob-tab-shopping" class="flex flex-col items-center justify-center gap-1 text-xs font-medium transition">
         <div class="relative">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
           </svg>
-          <span id="mob-badge" class="hidden absolute -top-1.5 -right-2.5 min-w-[18px] h-[18px] px-1 text-[10px] font-bold bg-red-500 text-white rounded-full flex items-center justify-center leading-none">0</span>
+          <span id="mob-shop-badge" class="hidden absolute -top-1.5 -right-3 min-w-[17px] h-[17px] px-1 text-[10px] font-bold bg-red-500 text-white rounded-full flex items-center justify-center leading-none">0</span>
         </div>
         <span>Đi chợ</span>
       </button>
@@ -284,11 +307,10 @@
             <input type="text" id="ing-unit" placeholder="g, kg, bó, chai..." value="g" class="w-full px-3.5 py-2.5 rounded-xl border border-sage-200 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-sage-700 mb-1">Trạng thái</label>
-            <select id="ing-status" class="w-full px-3.5 py-2.5 rounded-xl border border-sage-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sage-500">
-              <option value="Còn">Còn</option>
-              <option value="Sắp hết">Sắp hết</option>
-              <option value="Hết - Cần mua">Hết - Cần mua</option>
+            <label class="block text-xs font-semibold text-sage-700 mb-1">Trạng thái ban đầu</label>
+            <select id="ing-stock" class="w-full px-3.5 py-2.5 rounded-xl border border-sage-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sage-500">
+              <option value="false">Hết (mặc định)</option>
+              <option value="true">Còn</option>
             </select>
           </div>
         </div>
@@ -332,7 +354,7 @@
           <input type="text" id="rec-desc" placeholder="Ví dụ: Món kho đậm đà đưa cơm cho cả nhà" class="w-full px-3.5 py-2 rounded-xl border border-sage-200 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500">
         </div>
         <div>
-          <label class="block text-xs font-semibold text-sage-700 mb-1">Nguyên liệu (Mỗi dòng 1 món theo cú pháp: <span class="text-sage-900">Tên nguyên liệu: số lượng đơn vị</span>)</label>
+          <label class="block text-xs font-semibold text-sage-700 mb-1">Nguyên liệu (Mỗi dòng 1 món: <span class="text-sage-900">Tên: số lượng đơn vị</span>)</label>
           <textarea id="rec-ingredients" rows="6" required placeholder="Thịt heo xay: 700 g&#10;Thịt gà: 300 g&#10;Nước mắm: 50 g&#10;Trứng cút: 10 quả" class="w-full px-3.5 py-2 rounded-xl border border-sage-200 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-sage-500"></textarea>
         </div>
         <div>
@@ -351,7 +373,7 @@
   <div id="reset-modal" class="fixed inset-0 bg-black/40 z-50 hidden items-center justify-center p-4 backdrop-blur-[1px]">
     <div class="bg-white rounded-2xl w-full max-w-sm shadow-xl border border-sage-200 p-5 space-y-4">
       <h3 class="font-bold text-sage-900 text-base">Khôi phục dữ liệu mặc định?</h3>
-      <p class="text-sm text-sage-700">Toàn bộ chỉnh sửa về trạng thái nguyên liệu và công thức mới sẽ được đặt lại về danh mục ban đầu. Bạn nên bấm <strong>Xuất JSON</strong> trước nếu muốn sao lưu.</p>
+      <p class="text-sm text-sage-700">Kho nguyên liệu sẽ về <strong>Hết</strong> toàn bộ, danh sách công thức về 15 món chuẩn và xóa kế hoạch món sắp làm. Nên bấm <strong>Xuất JSON</strong> trước nếu muốn lưu.</p>
       <div class="flex gap-2 justify-end">
         <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl border border-sage-200 text-sage-700 text-sm font-medium hover:bg-sage-50">Hủy</button>
         <button onclick="confirmReset()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold">Khôi phục</button>
@@ -359,12 +381,13 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
+  <!-- Toast -->
   <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-sage-900 text-white text-xs sm:text-sm font-medium shadow-lg transition-all duration-200 opacity-0 pointer-events-none"></div>
 
-  <script>
     // ==================== DỮ LIỆU MẶC ĐỊNH ====================
     const STORAGE_KEY = 'bep_viet_app_v1';
+    const STORAGE_KEY = 'bep_viet_app_v2_out_default';
+    const LEGACY_STORAGE_KEY = 'bep_viet_app_v1';
 
     const GROUPS = [
       '1. Thịt, trứng và hải sản',
@@ -387,83 +410,98 @@
       'Nước chấm'
     ];
 
+    // Toàn bộ nguyên liệu mặc định inStock: false (HẾT)
     const DEFAULT_INGREDIENTS = [
-      // 1. Thịt, trứng và hải sản
-      { id: 'i1', name: 'Ba rọi (ba chỉ)', group: GROUPS[0], unit: 'g', status: 'Còn' },
-      { id: 'i2', name: 'Nạc vai', group: GROUPS[0], unit: 'g', status: 'Còn' },
-      { id: 'i3', name: 'Thịt heo xay', group: GROUPS[0], unit: 'g', status: 'Còn' },
-      { id: 'i4', name: 'Sườn non', group: GROUPS[0], unit: 'g', status: 'Còn' },
-      { id: 'i5', name: 'Ức gà / Lườn gà', group: GROUPS[0], unit: 'g', status: 'Còn' },
-      { id: 'i6', name: 'Đùi gà', group: GROUPS[0], unit: 'g', status: 'Còn' },
-      { id: 'i7', name: 'Thăn bò', group: GROUPS[0], unit: 'g', status: 'Còn' },
-      { id: 'i8', name: 'Trứng gà', group: GROUPS[0], unit: 'quả', status: 'Còn' },
-      { id: 'i9', name: 'Trứng vịt', group: GROUPS[0], unit: 'quả', status: 'Còn' },
-      { id: 'i10', name: 'Cá lóc', group: GROUPS[0], unit: 'con', status: 'Còn' },
-      { id: 'i11', name: 'Tôm tươi', group: GROUPS[0], unit: 'g', status: 'Sắp hết' },
-      { id: 'i12', name: 'Mực tươi', group: GROUPS[0], unit: 'g', status: 'Còn' },
-      // 2. Đậu phụ và đồ khô
-      { id: 'i13', name: 'Đậu hũ trắng', group: GROUPS[1], unit: 'miếng', status: 'Còn' },
-      { id: 'i14', name: 'Đậu hũ ky', group: GROUPS[1], unit: 'g', status: 'Còn' },
-      { id: 'i15', name: 'Mộc nhĩ (nấm mèo)', group: GROUPS[1], unit: 'g', status: 'Còn' },
-      { id: 'i16', name: 'Nấm hương khô', group: GROUPS[1], unit: 'g', status: 'Còn' },
-      { id: 'i17', name: 'Tôm khô', group: GROUPS[1], unit: 'g', status: 'Còn' },
-      { id: 'i18', name: 'Hành phi sẵn', group: GROUPS[1], unit: 'hũ', status: 'Còn' },
-      // 3. Rau củ và nấm
-      { id: 'i19', name: 'Rau muống', group: GROUPS[2], unit: 'bó', status: 'Còn' },
-      { id: 'i20', name: 'Cải ngọt', group: GROUPS[2], unit: 'bó', status: 'Còn' },
-      { id: 'i21', name: 'Cải thìa', group: GROUPS[2], unit: 'bó', status: 'Còn' },
-      { id: 'i22', name: 'Bắp cải', group: GROUPS[2], unit: 'bắp', status: 'Còn' },
-      { id: 'i23', name: 'Cà rốt', group: GROUPS[2], unit: 'củ', status: 'Còn' },
-      { id: 'i24', name: 'Khoai tây', group: GROUPS[2], unit: 'củ', status: 'Sắp hết' },
-      { id: 'i25', name: 'Củ cải trắng', group: GROUPS[2], unit: 'củ', status: 'Còn' },
-      { id: 'i26', name: 'Bí đỏ', group: GROUPS[2], unit: 'g', status: 'Còn' },
-      { id: 'i27', name: 'Đậu Hà Lan', group: GROUPS[2], unit: 'g', status: 'Còn' },
-      { id: 'i28', name: 'Cà chua', group: GROUPS[2], unit: 'g', status: 'Còn' },
-      { id: 'i29', name: 'Dưa leo (dưa chuột)', group: GROUPS[2], unit: 'trái', status: 'Còn' },
-      { id: 'i30', name: 'Nấm kim châm', group: GROUPS[2], unit: 'gói', status: 'Còn' },
-      // 4. Rau thơm và gia vị tươi
-      { id: 'i31', name: 'Hành lá', group: GROUPS[3], unit: 'bó', status: 'Sắp hết' },
-      { id: 'i32', name: 'Ngò rí (rau mùi)', group: GROUPS[3], unit: 'bó', status: 'Còn' },
-      { id: 'i33', name: 'Húng quế', group: GROUPS[3], unit: 'bó', status: 'Còn' },
-      { id: 'i34', name: 'Thì là', group: GROUPS[3], unit: 'bó', status: 'Còn' },
-      { id: 'i35', name: 'Hành tím', group: GROUPS[3], unit: 'g', status: 'Còn' },
-      { id: 'i36', name: 'Tỏi tươi', group: GROUPS[3], unit: 'củ', status: 'Còn' },
-      { id: 'i37', name: 'Gừng tươi', group: GROUPS[3], unit: 'củ', status: 'Còn' },
-      { id: 'i38', name: 'Sả cây', group: GROUPS[3], unit: 'cây', status: 'Còn' },
-      { id: 'i39', name: 'Ớt tươi', group: GROUPS[3], unit: 'g', status: 'Còn' },
-      { id: 'i40', name: 'Chanh tươi', group: GROUPS[3], unit: 'quả', status: 'Hết - Cần mua' },
-      // 5. Tinh bột
-      { id: 'i41', name: 'Gạo tẻ (ST25)', group: GROUPS[4], unit: 'kg', status: 'Còn' },
-      { id: 'i42', name: 'Gạo nếp', group: GROUPS[4], unit: 'kg', status: 'Còn' },
-      { id: 'i43', name: 'Bún khô', group: GROUPS[4], unit: 'gói', status: 'Còn' },
-      { id: 'i44', name: 'Phở khô', group: GROUPS[4], unit: 'gói', status: 'Còn' },
-      { id: 'i45', name: 'Miến dong', group: GROUPS[4], unit: 'gói', status: 'Còn' },
-      { id: 'i46', name: 'Bánh tráng cuốn', group: GROUPS[4], unit: 'xấp', status: 'Còn' },
-      // 6. Gia vị nêm nếm cơ bản
-      { id: 'i47', name: 'Nước mắm ngon', group: GROUPS[5], unit: 'chai', status: 'Còn' },
-      { id: 'i48', name: 'Muối tinh', group: GROUPS[5], unit: 'g', status: 'Còn' },
-      { id: 'i49', name: 'Nước tương (xì dầu)', group: GROUPS[5], unit: 'chai', status: 'Còn' },
-      { id: 'i50', name: 'Hạt nêm / Bột gà', group: GROUPS[5], unit: 'gói', status: 'Còn' },
-      { id: 'i51', name: 'Bột ngọt (mì chính)', group: GROUPS[5], unit: 'gói', status: 'Còn' },
-      { id: 'i52', name: 'Đường cát', group: GROUPS[5], unit: 'g', status: 'Còn' },
-      { id: 'i53', name: 'Tiêu đen xay', group: GROUPS[5], unit: 'hũ', status: 'Còn' },
-      { id: 'i54', name: 'Dầu hào', group: GROUPS[5], unit: 'chai', status: 'Sắp hết' },
-      { id: 'i55', name: 'Dầu mè', group: GROUPS[5], unit: 'chai', status: 'Còn' },
-      { id: 'i56', name: 'Tương cà ri đỏ', group: GROUPS[5], unit: 'hũ', status: 'Hết - Cần mua' },
-      { id: 'i57', name: 'Bột quế', group: GROUPS[5], unit: 'hũ', status: 'Còn' },
-      { id: 'i58', name: 'Bột tỏi', group: GROUPS[5], unit: 'hũ', status: 'Còn' },
-      { id: 'i59', name: 'Bột hành', group: GROUPS[5], unit: 'hũ', status: 'Còn' },
-      { id: 'i60', name: 'Ngũ vị hương', group: GROUPS[5], unit: 'gói', status: 'Còn' },
-      // 7. Dầu ăn và các loại bột
-      { id: 'i61', name: 'Dầu thực vật', group: GROUPS[6], unit: 'lít', status: 'Còn' },
-      { id: 'i62', name: 'Mỡ heo', group: GROUPS[6], unit: 'g', status: 'Còn' },
-      { id: 'i63', name: 'Dầu điều tạo màu', group: GROUPS[6], unit: 'chai', status: 'Còn' },
-      { id: 'i64', name: 'Bột năng', group: GROUPS[6], unit: 'gói', status: 'Còn' },
-      { id: 'i65', name: 'Bột bắp', group: GROUPS[6], unit: 'gói', status: 'Còn' },
-      { id: 'i66', name: 'Bột khoai tây', group: GROUPS[6], unit: 'gói', status: 'Còn' },
-      { id: 'i67', name: 'Bột mì', group: GROUPS[6], unit: 'gói', status: 'Còn' },
-      { id: 'i68', name: 'Bột nở (Baking powder)', group: GROUPS[6], unit: 'g', status: 'Còn' },
-      { id: 'i69', name: 'Baking soda', group: GROUPS[6], unit: 'g', status: 'Còn' },
+      { id: 'i1', name: 'Ba rọi (ba chỉ)', group: GROUPS[0], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i2', name: 'Nạc vai', group: GROUPS[0], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i3', name: 'Thịt heo xay', group: GROUPS[0], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i4', name: 'Sườn non', group: GROUPS[0], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i5', name: 'Ức gà / Lườn gà', group: GROUPS[0], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i6', name: 'Đùi gà', group: GROUPS[0], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i7', name: 'Thăn bò', group: GROUPS[0], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i8', name: 'Trứng gà', group: GROUPS[0], unit: 'quả', inStock: false, qtyNote: '' },
+      { id: 'i9', name: 'Trứng vịt', group: GROUPS[0], unit: 'quả', inStock: false, qtyNote: '' },
+      { id: 'i10', name: 'Trứng cút', group: GROUPS[0], unit: 'quả', inStock: false, qtyNote: '' },
+      { id: 'i11', name: 'Cá lóc', group: GROUPS[0], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i12', name: 'Tôm tươi', group: GROUPS[0], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i13', name: 'Mực tươi', group: GROUPS[0], unit: 'g', inStock: false, qtyNote: '' },
+
+      { id: 'i14', name: 'Đậu hũ trắng', group: GROUPS[1], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i15', name: 'Đậu hũ ky', group: GROUPS[1], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i16', name: 'Mộc nhĩ (nấm mèo)', group: GROUPS[1], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i17', name: 'Nấm hương khô', group: GROUPS[1], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i18', name: 'Tôm khô', group: GROUPS[1], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i19', name: 'Hành phi sẵn', group: GROUPS[1], unit: 'hũ', inStock: false, qtyNote: '' },
+      { id: 'i20', name: 'Đậu xanh không vỏ', group: GROUPS[1], unit: 'g', inStock: false, qtyNote: '' },
+
+      { id: 'i21', name: 'Rau muống', group: GROUPS[2], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i22', name: 'Cải ngọt', group: GROUPS[2], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i23', name: 'Cải thìa', group: GROUPS[2], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i24', name: 'Bắp cải', group: GROUPS[2], unit: 'bắp', inStock: false, qtyNote: '' },
+      { id: 'i25', name: 'Cà rốt', group: GROUPS[2], unit: 'củ', inStock: false, qtyNote: '' },
+      { id: 'i26', name: 'Khoai tây', group: GROUPS[2], unit: 'củ', inStock: false, qtyNote: '' },
+      { id: 'i27', name: 'Củ cải trắng', group: GROUPS[2], unit: 'củ', inStock: false, qtyNote: '' },
+      { id: 'i28', name: 'Bí đỏ', group: GROUPS[2], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i29', name: 'Đậu Hà Lan', group: GROUPS[2], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i30', name: 'Đậu bắp', group: GROUPS[2], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i31', name: 'Cà chua', group: GROUPS[2], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i32', name: 'Dứa (thơm)', group: GROUPS[2], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i33', name: 'Giá đỗ', group: GROUPS[2], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i34', name: 'Nha đam tươi', group: GROUPS[2], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i35', name: 'Dưa leo (dưa chuột)', group: GROUPS[2], unit: 'trái', inStock: false, qtyNote: '' },
+      { id: 'i36', name: 'Nấm kim châm', group: GROUPS[2], unit: 'gói', inStock: false, qtyNote: '' },
+
+      { id: 'i37', name: 'Hành lá', group: GROUPS[3], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i38', name: 'Ngò rí (rau mùi)', group: GROUPS[3], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i39', name: 'Ngò gai & rau om', group: GROUPS[3], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i40', name: 'Húng quế', group: GROUPS[3], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i41', name: 'Lá dứa tươi', group: GROUPS[3], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i42', name: 'Hành tím', group: GROUPS[3], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i43', name: 'Tỏi tươi', group: GROUPS[3], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i44', name: 'Gừng tươi', group: GROUPS[3], unit: 'củ', inStock: false, qtyNote: '' },
+      { id: 'i45', name: 'Sả cây', group: GROUPS[3], unit: 'cây', inStock: false, qtyNote: '' },
+      { id: 'i46', name: 'Ớt tươi', group: GROUPS[3], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i47', name: 'Chanh tươi', group: GROUPS[3], unit: 'g', inStock: false, qtyNote: '' },
+
+      { id: 'i48', name: 'Gạo tẻ (ST25)', group: GROUPS[4], unit: 'kg', inStock: false, qtyNote: '' },
+      { id: 'i49', name: 'Gạo nếp', group: GROUPS[4], unit: 'kg', inStock: false, qtyNote: '' },
+      { id: 'i50', name: 'Bún khô', group: GROUPS[4], unit: 'gói', inStock: false, qtyNote: '' },
+      { id: 'i51', name: 'Phở khô', group: GROUPS[4], unit: 'gói', inStock: false, qtyNote: '' },
+      { id: 'i52', name: 'Miến dong', group: GROUPS[4], unit: 'gói', inStock: false, qtyNote: '' },
+      { id: 'i53', name: 'Mì gói', group: GROUPS[4], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i54', name: 'Bánh tráng cuốn', group: GROUPS[4], unit: 'xấp', inStock: false, qtyNote: '' },
+
+      { id: 'i55', name: 'Nước mắm ngon', group: GROUPS[5], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i56', name: 'Muối tinh', group: GROUPS[5], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i57', name: 'Nước tương (xì dầu)', group: GROUPS[5], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i58', name: 'Hạt nêm / Bột gà', group: GROUPS[5], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i59', name: 'Bột ngọt (mì chính)', group: GROUPS[5], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i60', name: 'Đường cát', group: GROUPS[5], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i61', name: 'Đường phèn', group: GROUPS[5], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i62', name: 'Mật ong', group: GROUPS[5], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i63', name: 'Giấm gạo', group: GROUPS[5], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i64', name: 'Me vắt', group: GROUPS[5], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i65', name: 'Mắm tôm', group: GROUPS[5], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i66', name: 'Tương cà', group: GROUPS[5], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i67', name: 'Nước dừa tươi', group: GROUPS[5], unit: 'ml', inStock: false, qtyNote: '' },
+      { id: 'i68', name: 'Tiêu đen xay', group: GROUPS[5], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i69', name: 'Dầu hào', group: GROUPS[5], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i70', name: 'Dầu mè', group: GROUPS[5], unit: 'ml', inStock: false, qtyNote: '' },
+      { id: 'i71', name: 'Tương cà ri đỏ', group: GROUPS[5], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i72', name: 'Bột quế', group: GROUPS[5], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i73', name: 'Bột tỏi', group: GROUPS[5], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i74', name: 'Bột hành', group: GROUPS[5], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i75', name: 'Ngũ vị hương', group: GROUPS[5], unit: 'gói', inStock: false, qtyNote: '' },
+
+      { id: 'i76', name: 'Dầu ăn', group: GROUPS[6], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i77', name: 'Mỡ heo', group: GROUPS[6], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i78', name: 'Dầu điều tạo màu', group: GROUPS[6], unit: 'ml', inStock: false, qtyNote: '' },
+      { id: 'i79', name: 'Bột năng', group: GROUPS[6], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i80', name: 'Tinh bột bắp', group: GROUPS[6], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i81', name: 'Tinh bột khoai tây', group: GROUPS[6], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i82', name: 'Bột mì', group: GROUPS[6], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i83', name: 'Bột nở (Baking powder)', group: GROUPS[6], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i84', name: 'Baking soda', group: GROUPS[6], unit: 'g', inStock: false, qtyNote: '' },
     ];
 
     const DEFAULT_RECIPES = [
@@ -476,18 +514,17 @@
         baseMeat: 1000,
         ingredients: [
           { name: 'Thịt heo xay', grams: 700, unit: 'g' },
-          { name: 'Thịt gà', grams: 300, unit: 'g' },
+          { name: 'Ức gà / Lườn gà', grams: 300, unit: 'g' },
           { name: 'Bột nở (Baking powder)', grams: 8, unit: 'g' },
-          { name: 'Nước đá', grams: 150, unit: 'g' },
           { name: 'Dầu ăn', grams: 109, unit: 'g' },
-          { name: 'Nước mắm', grams: 66, unit: 'g' },
+          { name: 'Nước mắm ngon', grams: 66, unit: 'g' },
           { name: 'Đường cát', grams: 12, unit: 'g' },
-          { name: 'Tiêu', grams: 2.5, unit: 'g' },
+          { name: 'Tiêu đen xay', grams: 2.5, unit: 'g' },
           { name: 'Bột tỏi', grams: 9, unit: 'g' },
           { name: 'Bột quế', grams: 2.5, unit: 'g' },
           { name: 'Tinh bột bắp', grams: 16, unit: 'g' },
         ],
-        steps: ['Trộn đều thịt với gia vị, để ngăn mát lạnh.', 'Xay nhuyễn lạnh với nước đá và dầu ăn rồi gói hấp 45 phút.']
+        steps: ['Trộn đều thịt với gia vị, để ngăn mát lạnh.', 'Xay nhuyễn lạnh với đá/dầu ăn rồi gói hấp 45 phút.']
       },
       {
         id: 'ct2',
@@ -497,19 +534,18 @@
         desc: '1000g thịt gà hoàn toàn (mốc chuẩn 1000g thịt).',
         baseMeat: 1000,
         ingredients: [
-          { name: 'Thịt gà', grams: 1000, unit: 'g' },
+          { name: 'Ức gà / Lườn gà', grams: 1000, unit: 'g' },
           { name: 'Bột nở (Baking powder)', grams: 6, unit: 'g' },
-          { name: 'Nước đá', grams: 25, unit: 'g' },
           { name: 'Dầu ăn', grams: 14, unit: 'g' },
-          { name: 'Nước mắm', grams: 35, unit: 'g' },
+          { name: 'Nước mắm ngon', grams: 35, unit: 'g' },
           { name: 'Đường cát', grams: 6, unit: 'g' },
-          { name: 'Tiêu', grams: 2.5, unit: 'g' },
+          { name: 'Tiêu đen xay', grams: 2.5, unit: 'g' },
           { name: 'Bột tỏi', grams: 15, unit: 'g' },
           { name: 'Bột quế', grams: 5, unit: 'g' },
           { name: 'Bột mì', grams: 4, unit: 'g' },
-          { name: 'Bột nêm gà / mì chính', grams: 8, unit: 'g' },
+          { name: 'Hạt nêm / Bột gà', grams: 8, unit: 'g' },
         ],
-        steps: ['Cấp đông nhẹ thịt gà, xay nhuyễn với toàn bộ gia vị.', 'Gói chặt và hấp chín.']
+        steps: ['Cấp đông nhẹ thịt gà, xay nhuyễn với gia vị.', 'Gói chặt và hấp chín.']
       },
       {
         id: 'ct3',
@@ -519,17 +555,16 @@
         desc: 'Tỷ lệ cân bằng 500g heo + 500g gà (mốc chuẩn 1000g thịt).',
         baseMeat: 1000,
         ingredients: [
-          { name: 'Thịt heo', grams: 500, unit: 'g' },
-          { name: 'Thịt gà', grams: 500, unit: 'g' },
+          { name: 'Thịt heo xay', grams: 500, unit: 'g' },
+          { name: 'Ức gà / Lườn gà', grams: 500, unit: 'g' },
           { name: 'Bột nở (Baking powder)', grams: 5, unit: 'g' },
-          { name: 'Nước đá', grams: 94, unit: 'g' },
           { name: 'Dầu ăn', grams: 68, unit: 'g' },
-          { name: 'Nước mắm', grams: 41, unit: 'g' },
+          { name: 'Nước mắm ngon', grams: 41, unit: 'g' },
           { name: 'Đường cát', grams: 15, unit: 'g' },
-          { name: 'Tiêu', grams: 1, unit: 'g' },
+          { name: 'Tiêu đen xay', grams: 1, unit: 'g' },
           { name: 'Bột tỏi', grams: 2, unit: 'g' },
           { name: 'Bột quế', grams: 2, unit: 'g' },
-          { name: 'Bột nêm gà / mì chính', grams: 10, unit: 'g' },
+          { name: 'Hạt nêm / Bột gà', grams: 10, unit: 'g' },
           { name: 'Tinh bột khoai tây', grams: 38, unit: 'g' },
           { name: 'Bột hành', grams: 2, unit: 'g' },
         ],
@@ -543,49 +578,41 @@
         desc: '1000g thịt heo (mốc chuẩn 1000g thịt).',
         baseMeat: 1000,
         ingredients: [
-          { name: 'Thịt heo', grams: 1000, unit: 'g' },
+          { name: 'Thịt heo xay', grams: 1000, unit: 'g' },
           { name: 'Bột nở (Baking powder)', grams: 5.3, unit: 'g' },
-          { name: 'Nước đá', grams: 60, unit: 'g' },
           { name: 'Dầu ăn', grams: 54, unit: 'g' },
-          { name: 'Nước mắm', grams: 33, unit: 'g' },
+          { name: 'Nước mắm ngon', grams: 33, unit: 'g' },
           { name: 'Đường cát', grams: 24, unit: 'g' },
           { name: 'Tỏi tươi', grams: 24, unit: 'g' },
-          { name: 'Tinh bột bắp / khoai tây', grams: 16, unit: 'g' },
-          { name: 'Muối', grams: 6, unit: 'g' },
-          { name: 'Mì chính', grams: 2.7, unit: 'g' },
+          { name: 'Tinh bột bắp', grams: 16, unit: 'g' },
+          { name: 'Muối tinh', grams: 6, unit: 'g' },
+          { name: 'Bột ngọt (mì chính)', grams: 2.7, unit: 'g' },
         ],
-        steps: ['Xay giò sống lạnh với nước đá từng chút một.', 'Gói lá chuối hoặc khuôn rồi hấp chín.']
+        steps: ['Xay giò sống lạnh với đá từng chút một.', 'Gói lá chuối hoặc khuôn rồi hấp chín.']
       },
       {
         id: 'ct5',
         name: 'CT 5 - Chả gà cà ri đỏ',
         category: 'Chả/Giò',
         prepTime: 35,
-        desc: 'Quy chuẩn 1000g lườn gà (nhân đôi từ công thức gốc 500g).',
+        desc: 'Quy chuẩn 1000g lườn gà.',
         baseMeat: 1000,
         ingredients: [
-          { name: 'Lườn gà', grams: 1000, unit: 'g' },
-          { name: 'Đậu Hà Lan thái nhỏ', grams: 30, unit: 'g' },
-          { name: 'Húng quế thái nhỏ', grams: 24, unit: 'g' },
+          { name: 'Ức gà / Lườn gà', grams: 1000, unit: 'g' },
+          { name: 'Đậu Hà Lan', grams: 30, unit: 'g' },
+          { name: 'Húng quế', grams: 24, unit: 'g' },
           { name: 'Tương cà ri đỏ', grams: 50, unit: 'g' },
-          { name: 'Nước mắm', grams: 49.5, unit: 'g' },
-          { name: 'Bột gà', grams: 16, unit: 'g' },
-          { name: 'Đường', grams: 8, unit: 'g' },
-          { name: 'Bột nổi (Baking powder)', grams: 4, unit: 'g' },
+          { name: 'Nước mắm ngon', grams: 49.5, unit: 'g' },
+          { name: 'Hạt nêm / Bột gà', grams: 16, unit: 'g' },
+          { name: 'Đường cát', grams: 8, unit: 'g' },
+          { name: 'Bột nở (Baking powder)', grams: 4, unit: 'g' },
           { name: 'Baking soda', grams: 4, unit: 'g' },
           { name: 'Bột mì', grams: 16, unit: 'g' },
-          { name: 'Tiêu đen', grams: 5, unit: 'g' },
-          { name: 'Lòng đỏ trứng gà', grams: 36, unit: 'g' },
-          { name: 'Nước lạnh', grams: 90, unit: 'g' },
-          { name: 'Đá vụn', grams: 60, unit: 'g' },
+          { name: 'Tiêu đen xay', grams: 5, unit: 'g' },
+          { name: 'Trứng gà', grams: 36, unit: 'g' },
         ],
-        steps: [
-          '1) Thái lát mỏng lườn gà, thái nhỏ đậu Hà Lan và húng quế.',
-          '2) Trộn nước, nước mắm, bột nổi, baking soda, bột gà, đường ướp với gà trong tủ mát 15 phút.',
-          '3) Xay nhuyễn gà cùng tương cà ri đỏ, lòng đỏ trứng, bột mì và đá vụn trong ~1.5 phút.'
-        ]
+        steps: ['Thái lát mỏng lườn gà, thái nhỏ đậu Hà Lan và húng quế.', 'Ướp lạnh 15 phút rồi xay nhuyễn với tương cà ri đỏ và đá vụn.']
       },
-      // 10 CÔNG THỨC MÓN ĂN PHỔ BIẾN
       {
         id: 'm1',
         name: 'Thịt kho trứng cút',
@@ -594,63 +621,51 @@
         desc: 'Món kho mềm béo, đậm vị truyền thống (mốc 500g ba rọi).',
         baseMeat: 500,
         ingredients: [
-          { name: 'Thịt ba rọi', grams: 500, unit: 'g' },
-          { name: 'Trứng cút luộc bóc vỏ', grams: 200, unit: 'g' },
-          { name: 'Nước dừa tươi', grams: 400, unit: 'g' },
+          { name: 'Ba rọi (ba chỉ)', grams: 500, unit: 'g' },
+          { name: 'Trứng cút', grams: 200, unit: 'g' },
+          { name: 'Nước dừa tươi', grams: 400, unit: 'ml' },
           { name: 'Nước mắm ngon', grams: 45, unit: 'g' },
           { name: 'Đường cát', grams: 30, unit: 'g' },
-          { name: 'Hành tím băm', grams: 20, unit: 'g' },
-          { name: 'Tỏi băm', grams: 15, unit: 'g' },
-          { name: 'Tiêu xay', grams: 2, unit: 'g' },
+          { name: 'Hành tím', grams: 20, unit: 'g' },
+          { name: 'Tỏi tươi', grams: 15, unit: 'g' },
+          { name: 'Tiêu đen xay', grams: 2, unit: 'g' },
         ],
-        steps: [
-          'Thắng đường tạo màu cánh gián, xào săn thịt ba rọi với hành tỏi băm.',
-          'Thêm nước dừa tươi và nước mắm, kho lửa nhỏ 25 phút cho thịt mềm.',
-          'Cho trứng cút vào kho thêm 15 phút, nêm lại rồi rắc tiêu.'
-        ]
+        steps: ['Thắng đường tạo màu, xào săn thịt ba rọi với hành tỏi.', 'Thêm nước dừa và nước mắm kho 25 phút, cho trứng cút kho thêm 15 phút.']
       },
       {
         id: 'm2',
         name: 'Gà rán NCKD sốt mật ong tỏi',
         category: 'Món mặn',
         prepTime: 25,
-        desc: 'Giòn ngoài mềm trong, ít dầu mỡ (mốc 500g đùi/cánh gà).',
+        desc: 'Giòn ngoài mềm trong, ít dầu mỡ (mốc 500g đùi gà).',
         baseMeat: 500,
         ingredients: [
-          { name: 'Đùi hoặc cánh gà', grams: 500, unit: 'g' },
+          { name: 'Đùi gà', grams: 500, unit: 'g' },
           { name: 'Mật ong', grams: 30, unit: 'g' },
           { name: 'Nước tương (xì dầu)', grams: 20, unit: 'g' },
-          { name: 'Tỏi băm nhuyễn', grams: 15, unit: 'g' },
+          { name: 'Tỏi tươi', grams: 15, unit: 'g' },
           { name: 'Dầu ăn', grams: 15, unit: 'g' },
           { name: 'Bột tỏi', grams: 3, unit: 'g' },
-          { name: 'Tiêu xay', grams: 2, unit: 'g' },
+          { name: 'Tiêu đen xay', grams: 2, unit: 'g' },
         ],
-        steps: [
-          'Ướp gà với bột tỏi, tiêu và chút dầu ăn 10 phút.',
-          'Nướng nồi chiên không dầu 180°C trong 15 phút, lật mặt nướng tiếp 5 phút.',
-          'Phi thơm tỏi với mật ong và nước tương rồi đảo đều cùng gà nóng.'
-        ]
+        steps: ['Ướp gà rồi nướng 180°C khoảng 20 phút.', 'Áo sốt mật ong tỏi nước tương nóng.']
       },
       {
         id: 'm3',
         name: 'Đậu hũ chiên giòn chấm mắm tôm',
         category: 'Ăn vặt',
         prepTime: 20,
-        desc: 'Đậu hũ vàng giòn rụm, ăn vặt hoặc ăn cơm đều ngon (mốc 300g).',
+        desc: 'Đậu hũ vàng giòn rụm (mốc 300g).',
         baseMeat: 300,
         ingredients: [
           { name: 'Đậu hũ trắng', grams: 300, unit: 'g' },
-          { name: 'Dầu ăn (chiên)', grams: 150, unit: 'g' },
+          { name: 'Dầu ăn', grams: 150, unit: 'g' },
           { name: 'Mắm tôm', grams: 30, unit: 'g' },
           { name: 'Đường cát', grams: 15, unit: 'g' },
-          { name: 'Nước cốt chanh/tắc', grams: 15, unit: 'g' },
-          { name: 'Ớt tươi băm', grams: 5, unit: 'g' },
+          { name: 'Chanh tươi', grams: 15, unit: 'g' },
+          { name: 'Ớt tươi', grams: 5, unit: 'g' },
         ],
-        steps: [
-          'Cắt miếng đậu hũ vừa ăn, thấm khô nước.',
-          'Chiên ngập dầu lửa vừa đến khi vàng giòn đều các mặt.',
-          'Đánh bông mắm tôm với đường, chanh và ớt tươi rồi chấm nóng.'
-        ]
+        steps: ['Cắt miếng đậu hũ, chiên vàng giòn.', 'Pha mắm tôm với đường, chanh, ớt.']
       },
       {
         id: 'm4',
@@ -663,16 +678,12 @@
           { name: 'Sườn non', grams: 500, unit: 'g' },
           { name: 'Đường cát', grams: 35, unit: 'g' },
           { name: 'Giấm gạo', grams: 30, unit: 'g' },
-          { name: 'Nước mắm', grams: 30, unit: 'g' },
+          { name: 'Nước mắm ngon', grams: 30, unit: 'g' },
           { name: 'Tương cà', grams: 25, unit: 'g' },
-          { name: 'Hành tím & tỏi băm', grams: 25, unit: 'g' },
-          { name: 'Nước lọc', grams: 80, unit: 'g' },
+          { name: 'Hành tím', grams: 15, unit: 'g' },
+          { name: 'Tỏi tươi', grams: 10, unit: 'g' },
         ],
-        steps: [
-          'Chần sơ sườn với nước sôi rồi rán vàng đều các mặt.',
-          'Pha nước sốt gồm đường, giấm, nước mắm, tương cà và nước lọc.',
-          'Phi thơm hành tỏi, cho sườn và sốt vào rim nhỏ lửa tới khi sệt lại.'
-        ]
+        steps: ['Chần sơ sườn, rán vàng.', 'Rim với sốt đường, giấm, nước mắm, tương cà tới khi sệt.']
       },
       {
         id: 'm5',
@@ -682,126 +693,101 @@
         desc: 'Canh chua thanh mát chuẩn vị Nam Bộ (mốc 500g cá lóc).',
         baseMeat: 500,
         ingredients: [
-          { name: 'Cá lóc làm sạch', grams: 500, unit: 'g' },
+          { name: 'Cá lóc', grams: 500, unit: 'g' },
           { name: 'Cà chua', grams: 150, unit: 'g' },
           { name: 'Dứa (thơm)', grams: 150, unit: 'g' },
           { name: 'Đậu bắp', grams: 100, unit: 'g' },
           { name: 'Giá đỗ', grams: 100, unit: 'g' },
-          { name: 'Me vắt (chua)', grams: 30, unit: 'g' },
-          { name: 'Nước mắm', grams: 30, unit: 'g' },
+          { name: 'Me vắt', grams: 30, unit: 'g' },
+          { name: 'Nước mắm ngon', grams: 30, unit: 'g' },
           { name: 'Đường cát', grams: 25, unit: 'g' },
           { name: 'Ngò gai & rau om', grams: 20, unit: 'g' },
         ],
-        steps: [
-          'Lọc nước cốt me, đun sôi khoảng 1 lít nước cùng dứa và nước me.',
-          'Cho cá lóc vào nấu chín rồi thêm cà chua, đậu bắp.',
-          'Nêm nước mắm, đường cho vừa vị chua ngọt, tắt bếp thả giá đỗ và rau thơm.'
-        ]
+        steps: ['Nấu nước me với dứa, cho cá lóc chín.', 'Thêm cà chua, đậu bắp, nêm nếm, tắt bếp thả giá và rau thơm.']
       },
       {
         id: 'm6',
         name: 'Canh bí đỏ thịt bằm',
         category: 'Canh',
         prepTime: 20,
-        desc: 'Món canh ngọt thanh, bổ dưỡng, dễ nấu (mốc 300g bí đỏ).',
+        desc: 'Món canh ngọt thanh, dễ nấu (mốc 300g bí đỏ).',
         baseMeat: 300,
         ingredients: [
-          { name: 'Bí đỏ gọt vỏ', grams: 300, unit: 'g' },
-          { name: 'Thịt heo bằm', grams: 150, unit: 'g' },
-          { name: 'Hành tím băm', grams: 10, unit: 'g' },
-          { name: 'Hành lá & ngò rí', grams: 15, unit: 'g' },
-          { name: 'Hạt nêm', grams: 10, unit: 'g' },
+          { name: 'Bí đỏ', grams: 300, unit: 'g' },
+          { name: 'Thịt heo xay', grams: 150, unit: 'g' },
+          { name: 'Hành tím', grams: 10, unit: 'g' },
+          { name: 'Hành lá', grams: 15, unit: 'g' },
+          { name: 'Hạt nêm / Bột gà', grams: 10, unit: 'g' },
           { name: 'Dầu ăn', grams: 10, unit: 'g' },
         ],
-        steps: [
-          'Phi thơm hành tím với dầu ăn, xào săn thịt bằm cùng chút hạt nêm.',
-          'Thêm nước lọc đun sôi rồi cho bí đỏ cắt miếng vào nấu mềm khoảng 10 phút.',
-          'Nêm vừa ăn, rắc hành lá và ngò rí.'
-        ]
+        steps: ['Xào săn thịt bằm với hành tím.', 'Thêm nước và bí đỏ nấu mềm, nêm vừa ăn.']
       },
       {
         id: 'm7',
         name: 'Rau muống xào tỏi',
         category: 'Xào',
         prepTime: 10,
-        desc: 'Rau xanh giòn thơm nức mùi tỏi (mốc 300g rau muống).',
+        desc: 'Rau xanh giòn thơm nức mùi tỏi (mốc 300g).',
         baseMeat: 300,
         ingredients: [
-          { name: 'Rau muống nhặt sạch', grams: 300, unit: 'g' },
-          { name: 'Tỏi tươi đập dập', grams: 25, unit: 'g' },
+          { name: 'Rau muống', grams: 300, unit: 'g' },
+          { name: 'Tỏi tươi', grams: 25, unit: 'g' },
           { name: 'Dầu ăn', grams: 25, unit: 'g' },
           { name: 'Dầu hào', grams: 15, unit: 'g' },
-          { name: 'Hạt nêm', grams: 5, unit: 'g' },
+          { name: 'Hạt nêm / Bột gà', grams: 5, unit: 'g' },
         ],
-        steps: [
-          'Chần nhanh rau muống qua nước sôi rồi vớt ra ngâm nước lạnh cho giòn xanh.',
-          'Phi thơm 1/2 lượng tỏi, cho rau vào xào lửa lớn.',
-          'Nêm dầu hào, hạt nêm, đảo cùng phần tỏi còn lại rồi tắt bếp.'
-        ]
+        steps: ['Chần sơ rau, xào lửa lớn với tỏi và dầu hào.']
       },
       {
         id: 'm8',
         name: 'Mì xào bò rau cải',
         category: 'Xào',
         prepTime: 20,
-        desc: 'Đủ chất, nhanh gọn cho bữa sáng hoặc tối (mốc 200g bò).',
+        desc: 'Đủ chất, nhanh gọn (mốc 200g thăn bò).',
         baseMeat: 200,
         ingredients: [
-          { name: 'Thịt bò thái mỏng', grams: 200, unit: 'g' },
-          { name: 'Mì gói (đã trụng)', grams: 150, unit: 'g' },
-          { name: 'Cải ngọt / cải thìa', grams: 150, unit: 'g' },
+          { name: 'Thăn bò', grams: 200, unit: 'g' },
+          { name: 'Mì gói', grams: 150, unit: 'g' },
+          { name: 'Cải ngọt', grams: 150, unit: 'g' },
           { name: 'Dầu hào', grams: 20, unit: 'g' },
-          { name: 'Nước tương', grams: 15, unit: 'g' },
-          { name: 'Tỏi băm', grams: 15, unit: 'g' },
+          { name: 'Nước tương (xì dầu)', grams: 15, unit: 'g' },
+          { name: 'Tỏi tươi', grams: 15, unit: 'g' },
           { name: 'Dầu ăn', grams: 20, unit: 'g' },
         ],
-        steps: [
-          'Ướp thịt bò với chút dầu hào, nước tương và tỏi băm.',
-          'Xào nhanh thịt bò trên lửa lớn cho tái rồi trút ra đĩa.',
-          'Xào rau cải vừa chín tới, cho mì trụng và thịt bò vào đảo đều là xong.'
-        ]
+        steps: ['Xào nhanh bò lửa lớn, xào cải rồi đảo chung với mì đã trụng.']
       },
       {
         id: 'm9',
         name: 'Chè đậu xanh nha đam',
         category: 'Đồ ngọt',
         prepTime: 40,
-        desc: 'Món tráng miệng thanh nhiệt ngày nóng (mốc 200g đậu xanh).',
+        desc: 'Món tráng miệng thanh nhiệt (mốc 200g đậu xanh).',
         baseMeat: 200,
         ingredients: [
           { name: 'Đậu xanh không vỏ', grams: 200, unit: 'g' },
-          { name: 'Nha đam tươi (làm sạch)', grams: 200, unit: 'g' },
+          { name: 'Nha đam tươi', grams: 200, unit: 'g' },
           { name: 'Đường phèn', grams: 150, unit: 'g' },
           { name: 'Bột năng', grams: 25, unit: 'g' },
           { name: 'Lá dứa tươi', grams: 20, unit: 'g' },
           { name: 'Muối tinh', grams: 2, unit: 'g' },
         ],
-        steps: [
-          'Ngâm đậu xanh 1 giờ, nấu mềm cùng nước và lá dứa.',
-          'Cắt hạt lựu nha đam, xả sạch nhớt với muối rồi chần sơ.',
-          'Cho đường phèn vào nồi chè, hòa tan bột năng đổ vào tạo độ sánh nhẹ rồi thêm nha đam.'
-        ]
+        steps: ['Nấu mềm đậu xanh với lá dứa, thêm đường phèn và bột năng sánh nhẹ.', 'Trộn nha đam đã sơ chế.']
       },
       {
         id: 'm10',
         name: 'Nước mắm chua ngọt pha sẵn',
         category: 'Nước chấm',
         prepTime: 10,
-        desc: 'Tỷ lệ vàng chấm gỏi cuốn, bún thịt nướng, cơm tấm (mốc 100g đường).',
+        desc: 'Tỷ lệ vàng chấm gỏi cuốn, bún, cơm tấm (mốc 100g đường).',
         baseMeat: 100,
         ingredients: [
-          { name: 'Đường cát trắng', grams: 100, unit: 'g' },
+          { name: 'Đường cát', grams: 100, unit: 'g' },
           { name: 'Nước mắm ngon', grams: 100, unit: 'g' },
-          { name: 'Nước lọc ấm', grams: 300, unit: 'g' },
-          { name: 'Nước cốt chanh', grams: 50, unit: 'g' },
-          { name: 'Tỏi tươi băm nhuyễn', grams: 20, unit: 'g' },
-          { name: 'Ớt tươi băm', grams: 10, unit: 'g' },
+          { name: 'Chanh tươi', grams: 50, unit: 'g' },
+          { name: 'Tỏi tươi', grams: 20, unit: 'g' },
+          { name: 'Ớt tươi', grams: 10, unit: 'g' },
         ],
-        steps: [
-          'Hòa tan hoàn toàn đường với nước lọc ấm.',
-          'Thêm nước mắm và nước cốt chanh, khuấy đều cho hài hòa.',
-          'Thả tỏi và ớt băm vào sau cùng để nổi đẹp mắt.'
-        ]
+        steps: ['Hòa tan đường với nước ấm, thêm nước mắm và chanh.', 'Thả tỏi ớt băm sau cùng.']
       }
     ];
 
@@ -809,6 +795,10 @@
     let state = {
       ingredients: [],
       recipes: [],
+      shoppingChecked: {}
+      ingredients: [], // { id, name, group, unit, inStock, note }
+      recipes: [], // { id, name, category, prepTime, desc, baseMeat, ingredients, steps }
+      mealPlan: [], // { recipeId, targetGrams }
       shoppingChecked: {}
     };
 
@@ -819,9 +809,9 @@
     let filterRecipeTime = 'all';
     let activeRecipeId = 'ct1';
     let targetMeatGrams = 1000;
-
-    // ==================== KHỞI TẠO & LƯU TRỮ ====================
-    function normalizeRecipe(r) {
+    let expandedRecipeIds = new Set();
+    let recipeScales = {}; // { [recipeId]: number }
+    let showAllOutStock = false;
       return {
         ...r,
         category: r.category || 'Chả/Giò',
@@ -844,20 +834,65 @@
           state.ingredients = Array.isArray(parsed.ingredients) ? parsed.ingredients : JSON.parse(JSON.stringify(DEFAULT_INGREDIENTS));
           state.recipes = Array.isArray(parsed.recipes) ? parsed.recipes.map(normalizeRecipe) : JSON.parse(JSON.stringify(DEFAULT_RECIPES));
           state.shoppingChecked = parsed.shoppingChecked || {};
+          state.ingredients = Array.isArray(parsed.ingredients)
+            ? parsed.ingredients.map(i => ({
+                id: i.id,
+                name: i.name,
+                group: i.group || GROUPS[0],
+                unit: i.unit || 'g',
+                inStock: typeof i.inStock === 'boolean' ? i.inStock : (i.status === 'Còn'),
+                note: i.note || ''
+              }))
+            : buildDefaultIngredientsOut();
+          state.recipes = Array.isArray(parsed.recipes)
+            ? parsed.recipes.map(normalizeRecipe)
+            : JSON.parse(JSON.stringify(DEFAULT_RECIPES));
+          state.mealPlan = Array.isArray(parsed.mealPlan) ? parsed.mealPlan : [];
+          state.shoppingChecked = parsed.shoppingChecked || {};
         } else {
           state.ingredients = JSON.parse(JSON.stringify(DEFAULT_INGREDIENTS));
           state.recipes = JSON.parse(JSON.stringify(DEFAULT_RECIPES));
+          state.shoppingChecked = {};
+          state.ingredients = buildDefaultIngredientsOut();
+          state.recipes = JSON.parse(JSON.stringify(DEFAULT_RECIPES));
+          state.mealPlan = [];
           state.shoppingChecked = {};
         }
       } catch (e) {
         state.ingredients = JSON.parse(JSON.stringify(DEFAULT_INGREDIENTS));
         state.recipes = JSON.parse(JSON.stringify(DEFAULT_RECIPES));
+        state.ingredients = buildDefaultIngredientsOut();
+        state.recipes = JSON.parse(JSON.stringify(DEFAULT_RECIPES));
+        state.mealPlan = [];
       }
       if (state.recipes.length > 0 && !state.recipes.some(r => r.id === activeRecipeId)) {
         activeRecipeId = state.recipes[0].id;
       }
       const activeRec = state.recipes.find(r => r.id === activeRecipeId);
       if (activeRec) targetMeatGrams = activeRec.baseMeat || 1000;
+      state.recipes.forEach(r => {
+        if (typeof recipeScales[r.id] !== 'number') {
+          recipeScales[r.id] = r.baseMeat || 1000;
+        }
+      });
+    }
+          } else {
+            state.recipes = JSON.parse(JSON.stringify(DEFAULT_RECIPES));
+          }
+          state.ingredients = JSON.parse(JSON.stringify(DEFAULT_INGREDIENTS));
+          state.mealPlan = {};
+          state.shoppingChecked = {};
+          saveState();
+        }
+      } catch (e) {
+        state.ingredients = JSON.parse(JSON.stringify(DEFAULT_INGREDIENTS));
+        state.recipes = JSON.parse(JSON.stringify(DEFAULT_RECIPES));
+        state.mealPlan = {};
+        state.shoppingChecked = {};
+      }
+      if (state.recipes.length > 0 && !state.recipes.some(r => r.id === activeRecipeId)) {
+        activeRecipeId = state.recipes[0].id;
+      }
     }
 
     function saveState() {
@@ -876,7 +911,7 @@
       clearTimeout(el._timer);
       el._timer = setTimeout(() => {
         el.classList.add('opacity-0', 'pointer-events-none');
-      }, 2400);
+      }, 2200);
     }
 
     // ==================== ĐIỀU HƯỚNG TAB ====================
@@ -888,12 +923,12 @@
         const mBtn = document.getElementById(`mob-tab-${t}`);
         if (t === tab) {
           sec.classList.remove('hidden');
-          dBtn.className = 'nav-btn-desk px-4 py-1.5 rounded-lg text-sm font-semibold transition-all bg-sage-600 text-white shadow-sm flex items-center gap-1.5';
-          mBtn.className = 'nav-btn-mob flex flex-col items-center justify-center gap-1 text-xs font-bold transition text-sage-700';
+          dBtn.className = 'px-4 py-1.5 rounded-lg text-sm font-semibold transition-all bg-sage-600 text-white shadow-sm flex items-center gap-1.5';
+          mBtn.className = 'flex flex-col items-center justify-center gap-1 text-xs font-bold transition text-sage-700';
         } else {
           sec.classList.add('hidden');
-          dBtn.className = 'nav-btn-desk px-4 py-1.5 rounded-lg text-sm font-semibold transition-all text-sage-700 hover:bg-sage-100 flex items-center gap-1.5';
-          mBtn.className = 'nav-btn-mob flex flex-col items-center justify-center gap-1 text-xs font-medium transition text-sage-400';
+          dBtn.className = 'px-4 py-1.5 rounded-lg text-sm font-semibold transition-all text-sage-700 hover:bg-sage-100 flex items-center gap-1.5';
+          mBtn.className = 'flex flex-col items-center justify-center gap-1 text-xs font-medium transition text-sage-400';
         }
       });
       if (tab === 'pantry') renderPantry();
@@ -901,8 +936,61 @@
       if (tab === 'shopping') renderShopping();
     }
 
+    function computeShoppingPlan() {
+      const planEntries = Object.entries(state.mealPlan)
+        .map(([id, grams]) => {
+          const rec = state.recipes.find(r => r.id === id);
+          if (!rec) return null;
+          const targetGrams = Math.max(10, Number(grams) || rec.baseMeat || 1000);
+          return { rec, targetGrams, ratio: targetGrams / (rec.baseMeat || 1000) };
+        })
+        .filter(Boolean);
+
+      const stockMap = new Map();
+      state.ingredients.forEach(item => {
+        stockMap.set(normalizeNameKey(item.name), item);
+      });
+
+      const aggregated = new Map();
+      planEntries.forEach(({ rec, targetGrams, ratio }) => {
+        (rec.ingredients || []).forEach(ing => {
+          const key = normalizeNameKey(ing.name);
+          const unit = (ing.unit || 'g').trim();
+          const scaled = Math.round((Number(ing.grams) || 0) * ratio * 10) / 10;
+          const stockItem = stockMap.get(key);
+          const inStock = stockItem ? Boolean(stockItem.inStock) : false;
+          const group = stockItem ? stockItem.group : 'Khác';
+          const stockId = stockItem ? stockItem.id : null;
+
+          const aggKey = `${key}__${unit.toLowerCase()}`;
+          if (!aggregated.has(aggKey)) {
+            aggregated.set(aggKey, {
+              aggKey,
+              name: ing.name,
+              unit,
+              totalAmount: 0,
+              inStock,
+              group,
+              stockId,
+              recipes: []
+            });
+          }
+          const entry = aggregated.get(aggKey);
+          entry.totalAmount = Math.round((entry.totalAmount + scaled) * 10) / 10;
+          entry.recipes.push(`${rec.name.split(' - ')[0]} (${formatNum(scaled)}${unit})`);
+        });
+      });
+
+      const allAgg = Array.from(aggregated.values());
+      const needBuy = allAgg.filter(x => !x.inStock);
+      const haveInStock = allAgg.filter(x => x.inStock);
+      return { planEntries, needBuy, haveInStock };
+    }
+
     function updateBadges() {
       const needBuyCount = state.ingredients.filter(i => i.status === 'Hết - Cần mua').length;
+      const smartIds = getSmartShoppingIds();
+      const needBuyCount = smartIds.length;
       const dBadge = document.getElementById('desk-badge');
       const mBadge = document.getElementById('mob-badge');
       if (needBuyCount > 0) {
@@ -915,193 +1003,7 @@
         mBadge.classList.add('hidden');
       }
     }
-
-    // ==================== TAB 1: KHO NGUYÊN LIỆU ====================
-    function renderCategoryFilters() {
-      const container = document.getElementById('category-filters');
-      const allActive = filterGroup === 'all';
-      let html = `<button onclick="setGroupFilter('all')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${allActive ? 'bg-sage-600 text-white border-sage-600' : 'bg-white text-sage-700 border-sage-200 hover:bg-sage-50'}">Tất cả nhóm</button>`;
-      GROUPS.forEach(g => {
-        const active = filterGroup === g;
-        const shortLabel = g.replace(/^\d+\.\s*/, '');
-        html += `<button onclick="setGroupFilter('${g.replace(/'/g, "\\'")}')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${active ? 'bg-sage-600 text-white border-sage-600' : 'bg-white text-sage-700 border-sage-200 hover:bg-sage-50'}">${shortLabel}</button>`;
-      });
-      container.innerHTML = html;
-    }
-
-    function setGroupFilter(g) {
-      filterGroup = g;
-      renderCategoryFilters();
-      renderPantry();
-    }
-
-    function setStatusFilter(s) {
-      filterStatus = s;
-      renderPantry();
-    }
-
-    function getStatusBadgeClass(status) {
-      if (status === 'Còn') return 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100';
-      if (status === 'Sắp hết') return 'bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100';
-      return 'bg-red-50 text-red-700 border-red-200 hover:bg-red-100';
-    }
-
-    function cycleStatus(id) {
-      const item = state.ingredients.find(i => i.id === id);
-      if (!item) return;
-      const order = ['Còn', 'Sắp hết', 'Hết - Cần mua'];
-      const nextIdx = (order.indexOf(item.status) + 1) % order.length;
-      item.status = order[nextIdx];
-      if (item.status !== 'Hết - Cần mua') {
-        delete state.shoppingChecked[id];
-      }
-      saveState();
-      renderPantry();
-      showToast(`${item.name}: ${item.status}`);
-    }
-
-    function deleteIngredient(id) {
-      const item = state.ingredients.find(i => i.id === id);
-      if (!item) return;
-      state.ingredients = state.ingredients.filter(i => i.id !== id);
-      delete state.shoppingChecked[id];
-      saveState();
-      renderPantry();
-      showToast(`Đã xóa "${item.name}"`);
-    }
-
-    function renderPantry() {
-      const search = (document.getElementById('pantry-search').value || '').trim().toLowerCase();
-
-      // Update status filter pill counts
-      const cAll = state.ingredients.length;
-      const cCon = state.ingredients.filter(i => i.status === 'Còn').length;
-      const cSap = state.ingredients.filter(i => i.status === 'Sắp hết').length;
-      const cHet = state.ingredients.filter(i => i.status === 'Hết - Cần mua').length;
-
-      const pills = [
-        { id: 'st-all', val: 'all', label: `Tất cả (${cAll})`, activeCls: 'bg-sage-700 text-white border-sage-700' },
-        { id: 'st-con', val: 'Còn', label: `Còn (${cCon})`, activeCls: 'bg-emerald-600 text-white border-emerald-600' },
-        { id: 'st-sap', val: 'Sắp hết', label: `Sắp hết (${cSap})`, activeCls: 'bg-amber-500 text-white border-amber-500' },
-        { id: 'st-het', val: 'Hết - Cần mua', label: `Hết - Cần mua (${cHet})`, activeCls: 'bg-red-600 text-white border-red-600' },
-      ];
-      pills.forEach(p => {
-        const el = document.getElementById(p.id);
-        el.textContent = p.label;
-        el.className = `status-pill px-3 py-1.5 rounded-full text-xs font-semibold border transition ${filterStatus === p.val ? p.activeCls : 'bg-white text-sage-700 border-sage-200 hover:bg-sage-50'}`;
-      });
-
-      const filtered = state.ingredients.filter(item => {
-        const matchGroup = filterGroup === 'all' || item.group === filterGroup;
-        const matchStatus = filterStatus === 'all' || item.status === filterStatus;
-        const matchSearch = !search || item.name.toLowerCase().includes(search) || item.group.toLowerCase().includes(search);
-        return matchGroup && matchStatus && matchSearch;
-      });
-
-      const listEl = document.getElementById('pantry-list');
-      if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="bg-white rounded-2xl border border-sage-200 p-8 text-center text-sm text-sage-500">Không tìm thấy nguyên liệu phù hợp.</div>`;
-        return;
-      }
-
-      // Group items
-      const grouped = {};
-      filtered.forEach(item => {
-        if (!grouped[item.group]) grouped[item.group] = [];
-        grouped[item.group].push(item);
-      });
-
-      const groupKeys = Object.keys(grouped).sort((a, b) => a.localeCompare(b, 'vi'));
-      listEl.innerHTML = groupKeys.map(g => {
-        const rows = grouped[g].map(item => `
-          <div class="flex items-center justify-between gap-2 px-4 py-3 border-t border-sage-100 hover:bg-sage-50/60 transition">
-            <div class="min-w-0">
-              <div class="font-medium text-sm text-sage-900 truncate">${escapeHtml(item.name)}</div>
-              <div class="text-[11px] text-sage-500">Đơn vị: ${escapeHtml(item.unit || '—')}</div>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button onclick="cycleStatus('${item.id}')" class="px-2.5 py-1 rounded-full text-xs font-semibold border transition ${getStatusBadgeClass(item.status)}">
-                ${escapeHtml(item.status)}
-              </button>
-              <button onclick="deleteIngredient('${item.id}')" title="Xóa món" class="p-1.5 rounded-lg text-sage-400 hover:text-red-600 hover:bg-red-50 transition">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
-                </svg>
-              </button>
-            </div>
-          </div>
-        `).join('');
-        return `
-          <div class="bg-white rounded-2xl border border-sage-200 shadow-sm overflow-hidden">
-            <div class="px-4 py-2.5 bg-sage-50 flex items-center justify-between">
-              <h3 class="text-xs sm:text-sm font-bold text-sage-800">${escapeHtml(g)}</h3>
-              <span class="text-xs font-semibold text-sage-500">${grouped[g].length} món</span>
-            </div>
-            <div>${rows}</div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function openIngredientModal() {
-      const sel = document.getElementById('ing-group');
-      sel.innerHTML = GROUPS.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
-      document.getElementById('ing-name').value = '';
-      document.getElementById('ing-unit').value = 'g';
-      document.getElementById('ing-status').value = 'Còn';
-      const modal = document.getElementById('ingredient-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.getElementById('ing-name').focus();
-    }
-
-    function closeIngredientModal() {
-      const modal = document.getElementById('ingredient-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function saveNewIngredient(e) {
-      e.preventDefault();
-      const name = document.getElementById('ing-name').value.trim();
-      const group = document.getElementById('ing-group').value;
-      const unit = document.getElementById('ing-unit').value.trim() || 'g';
-      const status = document.getElementById('ing-status').value;
-      if (!name) return;
-      state.ingredients.unshift({
-        id: 'i_' + Date.now(),
-        name, group, unit, status
-      });
-      saveState();
-      closeIngredientModal();
-      renderPantry();
-      showToast(`Đã thêm "${name}"`);
-    }
-
-    // ==================== TAB 2: SỔ CÔNG THỨC ====================
-    function renderRecipeCategoryFilters() {
-      const container = document.getElementById('recipe-category-filters');
-      if (!container) return;
-      const allActive = filterRecipeCat === 'all';
-      let html = `<button onclick="setRecipeCatFilter('all')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${allActive ? 'bg-sage-600 text-white border-sage-600' : 'bg-white text-sage-700 border-sage-200 hover:bg-sage-50'}">Tất cả loại</button>`;
-      RECIPE_CATEGORIES.forEach(cat => {
-        const active = filterRecipeCat === cat;
-        html += `<button onclick="setRecipeCatFilter('${cat.replace(/'/g, "\\'")}')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${active ? 'bg-sage-600 text-white border-sage-600' : 'bg-white text-sage-700 border-sage-200 hover:bg-sage-50'}">${cat}</button>`;
-      });
-      container.innerHTML = html;
-    }
-
-    function setRecipeCatFilter(cat) {
-      filterRecipeCat = cat;
-      renderRecipeCategoryFilters();
-      renderRecipes();
-    }
-
-    function setRecipeTimeFilter(timeKey) {
-      filterRecipeTime = timeKey;
-      renderRecipes();
-    }
-
+<!-- ... existing ... -->
     function renderRecipes() {
       renderRecipeCategoryFilters();
       const search = (document.getElementById('recipe-search')?.value || '').trim().toLowerCase();
@@ -1134,36 +1036,319 @@
         return matchCat && matchTime && matchSearch;
       });
 
+      const countLabel = document.getElementById('recipe-count-label');
+      if (countLabel) {
+        countLabel.textContent = `Hiển thị ${filteredRecipes.length} / ${state.recipes.length} công thức (chạm vào món để sổ chi tiết)`;
+      }
+
+      const collapseBtn = document.getElementById('collapse-all-btn');
+      if (collapseBtn) {
+        collapseBtn.classList.toggle('hidden', expandedRecipeIds.size === 0);
+      }
+
+      renderMealPlanPanel();
+
+      const listEl = document.getElementById('recipe-list');
+      if (filteredRecipes.length === 0) {
+        listEl.innerHTML = `<div class="bg-white rounded-2xl border border-sage-200 p-8 text-center text-sm text-sage-500">Không tìm thấy công thức phù hợp với bộ lọc hiện tại.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filteredRecipes.map(rec => {
+        const isExpanded = expandedRecipeIds.has(rec.id);
+        const inPlan = isRecipeInMealPlan(rec.id);
+        const base = rec.baseMeat || 1000;
+        const currentGrams = getRecipeScaleGrams(rec);
+        const ratio = currentGrams / base;
+
+        let detailHtml = '';
+        if (isExpanded) {
+          let totalScaled = 0;
+          const rowsHtml = rec.ingredients.map(ing => {
+            const scaled = Math.round(ing.grams * ratio * 10) / 10;
+            const unit = ing.unit || 'g';
+            if (unit.toLowerCase() === 'g') totalScaled += scaled;
+            const matchedStock = findStockForIngredientName(ing.name);
+            const stockTag = matchedStock
+              ? (matchedStock.inStock
+                  ? `<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Còn</span>`
+                  : `<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-red-50 text-red-700 border border-red-200">Hết</span>`)
+              : '';
+            return `
+              <tr class="border-t border-sage-100 hover:bg-sage-50/50">
+                <td class="py-2 px-4 text-sm text-sage-900 font-medium">${escapeHtml(ing.name)}${stockTag}</td>
+                <td class="py-2 px-3 text-xs sm:text-sm text-sage-500 text-right">${formatNum(ing.grams)} ${escapeHtml(unit)}</td>
+                <td class="py-2 px-4 text-sm font-bold text-sage-700 text-right bg-sage-50/60">${formatNum(scaled)} ${escapeHtml(unit)}</td>
+              </tr>
+            `;
+          }).join('');
+
+          const totalBaseGrams = rec.ingredients.reduce((a, b) => a + ((b.unit || 'g').toLowerCase() === 'g' ? b.grams : 0), 0);
+          const quickMults = [
+            { label: '0.5×', val: Math.round(base * 0.5) },
+            { label: '1×', val: base },
+            { label: '1.5×', val: Math.round(base * 1.5) },
+            { label: '2×', val: base * 2 },
+          ];
+          const stepsHtml = (rec.steps && rec.steps.length > 0) ? `
+            <div class="p-4 bg-sage-50/70 border-t border-sage-200">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-2">Cách làm / Ghi chú</h4>
+              <ul class="space-y-1.5 text-sm text-sage-800 leading-relaxed">
+                ${rec.steps.map(s => `<li class="flex gap-2"><span>•</span><span>${escapeHtml(s)}</span></li>`).join('')}
+              </ul>
+            </div>
+          ` : '';
+
+          detailHtml = `
+            <div class="border-t border-sage-200 bg-white">
+              <div class="px-4 py-3 bg-sage-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-sage-200">
+                <div>
+                  <p class="text-xs text-sage-600 mb-1.5">${escapeHtml(rec.desc || '')}</p>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <label class="text-xs font-bold text-sage-800">Mốc chuẩn (g):</label>
+                    <input type="number" min="10" step="50" value="${currentGrams}" oninput="updateRecipeScale('${rec.id}', this.value)" class="w-28 px-2.5 py-1.5 rounded-xl bg-white border border-sage-300 text-sm font-bold text-sage-900 focus:outline-none focus:ring-2 focus:ring-sage-500">
+                    <span class="text-xs text-sage-600 font-medium">×${(Math.round(ratio * 100) / 100)}</span>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${quickMults.map(m => `
+                    <button onclick="updateRecipeScale('${rec.id}', ${m.val})" class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${Number(currentGrams) === m.val ? 'bg-sage-600 text-white border-sage-600' : 'bg-white text-sage-700 border-sage-200 hover:bg-sage-100'}">${m.label}</button>
+                  `).join('')}
+                  <button onclick="openRecipeModal('${rec.id}')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-sage-100 text-sage-700 border border-sage-200 text-xs font-semibold transition">Sửa</button>
+                  <button onclick="deleteRecipe('${rec.id}')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-red-50 text-red-600 border border-sage-200 text-xs font-semibold transition">Xóa</button>
+                </div>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-white text-[11px] uppercase tracking-wider text-sage-500 border-b border-sage-200">
+                      <th class="py-2 px-4 font-semibold">Nguyên liệu</th>
+                      <th class="py-2 px-3 font-semibold text-right">Chuẩn (${base}g)</th>
+                      <th class="py-2 px-4 font-semibold text-right text-sage-700 bg-sage-50/60">Cần dùng (${currentGrams}g)</th>
+                    </tr>
+                  </thead>
+                  <tbody>${rowsHtml}</tbody>
+                  <tfoot>
+                    <tr class="border-t-2 border-sage-200 bg-sage-50 font-bold text-sm">
+                      <td class="py-2.5 px-4 text-sage-900">Tổng khối lượng (g)</td>
+                      <td class="py-2.5 px-3 text-right text-sage-600">${formatNum(totalBaseGrams)} g</td>
+                      <td class="py-2.5 px-4 text-right text-sage-900">${formatNum(Math.round(totalScaled * 10) / 10)} g</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+              ${stepsHtml}
+            </div>
+          `;
+        }
+
+        return `
+          <div class="bg-white rounded-2xl border ${inPlan ? 'border-sage-400 ring-1 ring-sage-200' : 'border-sage-200'} shadow-sm overflow-hidden transition">
+            <div class="px-4 py-3 flex items-center justify-between gap-2">
+              <button onclick="toggleRecipeExpand('${rec.id}')" class="flex-1 min-w-0 text-left flex items-center gap-2.5 group">
+                <span class="text-sage-500 group-hover:text-sage-800 transition-transform duration-200 text-xs shrink-0 ${isExpanded ? 'rotate-90' : ''}">▶</span>
+                <div class="min-w-0">
+                  <div class="font-bold text-sm sm:text-base text-sage-900 truncate">${escapeHtml(rec.name)}</div>
+                  <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sage-100 text-sage-800">${escapeHtml(rec.category || 'Chả/Giò')}</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">⏱ ${rec.prepTime || 30} phút</span>
+                    <span class="text-[11px] text-sage-500">${rec.ingredients.length} nguyên liệu</span>
+                  </div>
+                </div>
+              </button>
+              <button onclick="toggleMealPlan('${rec.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition shrink-0 ${inPlan ? 'bg-sage-600 text-white border-sage-600' : 'bg-sage-50 text-sage-700 border-sage-200 hover:bg-sage-100'}">
+                ${inPlan ? '✓ Đã chọn' : '+ Chọn nấu'}
+              </button>
+            </div>
+            ${detailHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleRecipeExpand(id) {
+      if (expandedRecipeIds.has(id)) {
+        expandedRecipeIds.delete(id);
+      } else {
+        expandedRecipeIds.add(id);
+      }
+      renderRecipes();
+    }
+
+    function collapseAllRecipes() {
+      expandedRecipeIds.clear();
+      renderRecipes();
+    }
+
+    function updateRecipeScale(id, val) {
+      const grams = Math.max(0, Number(val) || 0);
+      recipeScales[id] = grams;
+      const planItem = state.mealPlan.find(p => p.recipeId === id);
+      if (planItem) {
+        planItem.targetGrams = grams;
+        saveState();
+      }
+      renderRecipes();
+    }
+
+    function setMealPlanGrams(recipeId, grams) {
+      const rec = state.recipes.find(r => r.id === recipeId);
+      if (!rec) return;
+      const val = Math.max(10, Number(grams) || rec.baseMeat || 1000);
+      state.mealPlan[recipeId] = val;
+      saveState();
+      renderRecipes();
+    }
+
+    function clearMealPlan() {
+      state.mealPlan = {};
+      saveState();
+      renderRecipes();
+      showToast('Đã xóa danh sách Món sắp làm');
+    }
+
+    function renderMealPlanPanel() {
+      const panel = document.getElementById('meal-plan-panel');
+      const { planEntries, needBuy } = computeShoppingPlan();
+      const totalMins = planEntries.reduce((sum, x) => sum + (x.rec.prepTime || 30), 0);
+
+      if (planEntries.length === 0) {
+        panel.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-sage-900">🍽 Món sắp làm (0 món)</h3>
+              <p class="text-xs text-sage-600">Bấm <strong>Chọn nấu</strong> trên công thức bên dưới để lập kế hoạch & tính nguyên liệu cần mua.</p>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      panel.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-sage-900">🍽 Món sắp làm (${planEntries.length} món) · ⏱ ~${totalMins} phút</h3>
+            <p class="text-xs text-sage-600">Cần mua thêm: <span class="font-bold text-red-700">${needBuy.length} nguyên liệu</span> (đã đối chiếu kho)</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="switchTab('shopping')" class="px-3 py-1.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-semibold transition">
+              Xem danh sách đi chợ →
+            </button>
+            <button onclick="clearMealPlan()" class="px-3 py-1.5 rounded-xl border border-sage-200 text-sage-600 hover:bg-sage-50 text-xs font-medium transition">
+              Xóa hết
+            </button>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          ${planEntries.map(({ rec, targetGrams }) => `
+            <div class="flex items-center gap-2 bg-sage-50 border border-sage-200 rounded-xl px-3 py-1.5 text-xs">
+              <button onclick="selectRecipe('${rec.id}')" class="font-semibold text-sage-900 hover:underline">${escapeHtml(rec.name.split(' - ')[0])}</button>
+              <input type="number" min="10" step="50" value="${targetGrams}" onchange="setMealPlanGrams('${rec.id}', this.value)" class="w-20 px-1.5 py-0.5 rounded border border-sage-300 bg-white font-bold text-sage-800 text-right">
+              <span class="text-sage-500">g</span>
+              <button onclick="toggleMealPlan('${rec.id}')" class="text-sage-400 hover:text-red-600 font-bold ml-0.5">✕</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderRecipeCategoryFilters() {
+      const container = document.getElementById('recipe-category-filters');
+      let html = `<button onclick="setRecipeCatFilter('all')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${filterRecipeCat === 'all' ? 'bg-sage-600 text-white border-sage-600' : 'bg-white text-sage-700 border-sage-200 hover:bg-sage-50'}">Tất cả loại</button>`;
+      RECIPE_CATEGORIES.forEach(cat => {
+        const active = filterRecipeCat === cat;
+        html += `<button onclick="setRecipeCatFilter('${cat.replace(/'/g, "\\'")}')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${active ? 'bg-sage-600 text-white border-sage-600' : 'bg-white text-sage-700 border-sage-200 hover:bg-sage-50'}">${cat}</button>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function setRecipeCatFilter(cat) {
+      filterRecipeCat = cat;
+      renderRecipeCategoryFilters();
+      renderRecipes();
+    }
+
+    function setRecipeTimeFilter(timeKey) {
+      filterRecipeTime = timeKey;
+      renderRecipes();
+    }
+
+    function renderRecipes() {
+      renderMealPlanPanel();
+      renderRecipeCategoryFilters();
+      const search = (document.getElementById('recipe-search')?.value || '').trim().toLowerCase();
+
+      const timePills = [
+        { id: 'rt-all', val: 'all', label: 'Tất cả' },
+        { id: 'rt-short', val: 'short', label: '≤ 20 phút' },
+        { id: 'rt-medium', val: 'medium', label: '21–45 phút' },
+        { id: 'rt-long', val: 'long', label: '> 45 phút' },
+      ];
+      timePills.forEach(p => {
+        const el = document.getElementById(p.id);
+        el.textContent = p.label;
+        el.className = `px-3 py-1 rounded-full text-xs font-semibold border transition ${filterRecipeTime === p.val ? 'bg-sage-700 text-white border-sage-700' : 'bg-white text-sage-700 border-sage-200 hover:bg-sage-50'}`;
+      });
+
+      const filteredRecipes = state.recipes.filter(r => {
+        const matchCat = filterRecipeCat === 'all' || (r.category || 'Chả/Giò') === filterRecipeCat;
+        const pt = r.prepTime || 30;
+        const matchTime = filterRecipeTime === 'all'
+          || (filterRecipeTime === 'short' && pt <= 20)
+          || (filterRecipeTime === 'medium' && pt >= 21 && pt <= 45)
+          || (filterRecipeTime === 'long' && pt > 45);
+        const matchSearch = !search
+          || r.name.toLowerCase().includes(search)
+          || (r.desc || '').toLowerCase().includes(search)
+          || (r.ingredients || []).some(i => i.name.toLowerCase().includes(search));
+        return matchCat && matchTime && matchSearch;
+      });
+
       const selEl = document.getElementById('recipe-selector');
       if (filteredRecipes.length === 0) {
         selEl.innerHTML = '';
-        document.getElementById('recipe-detail').innerHTML = `<div class="p-8 text-center text-sm text-sage-500">Không tìm thấy công thức phù hợp với bộ lọc hiện tại.</div>`;
+        document.getElementById('recipe-detail').innerHTML = `<div class="p-8 text-center text-sm text-sage-500">Không tìm thấy công thức phù hợp.</div>`;
         return;
       }
 
       if (!filteredRecipes.some(r => r.id === activeRecipeId)) {
         activeRecipeId = filteredRecipes[0].id;
-        targetMeatGrams = filteredRecipes[0].baseMeat || 1000;
       }
 
       selEl.innerHTML = filteredRecipes.map(r => {
         const active = r.id === activeRecipeId;
+        const isPlanned = state.mealPlan[r.id] !== undefined;
         const shortName = r.name.split(' - ')[0];
-        return `<button onclick="selectRecipe('${r.id}')" class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition ${active ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-white text-sage-700 border-sage-200 hover:bg-sage-50'}">${escapeHtml(shortName)}</button>`;
+        return `<button onclick="selectRecipe('${r.id}')" class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition flex items-center gap-1.5 ${active ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-white text-sage-700 border-sage-200 hover:bg-sage-50'}">
+          <span>${escapeHtml(shortName)}</span>
+          ${isPlanned ? `<span class="w-2 h-2 rounded-full ${active ? 'bg-amber-300' : 'bg-sage-600'}"></span>` : ''}
+        </button>`;
       }).join('');
 
       const rec = filteredRecipes.find(r => r.id === activeRecipeId);
       const base = rec.baseMeat || 1000;
-      const ratio = (Number(targetMeatGrams) || 0) / base;
+      const isPlanned = state.mealPlan[rec.id] !== undefined;
+      const currentGrams = isPlanned ? state.mealPlan[rec.id] : base;
+      const ratio = (Number(currentGrams) || 0) / base;
+
+      const stockMap = new Map();
+      state.ingredients.forEach(item => stockMap.set(normalizeNameKey(item.name), item));
 
       let totalScaled = 0;
       const rowsHtml = rec.ingredients.map(ing => {
         const scaled = Math.round(ing.grams * ratio * 10) / 10;
         const unit = ing.unit || 'g';
         if (unit.toLowerCase() === 'g') totalScaled += scaled;
+        const stockItem = stockMap.get(normalizeNameKey(ing.name));
+        const hasStock = stockItem ? stockItem.inStock : false;
         return `
           <tr class="border-t border-sage-100 hover:bg-sage-50/50">
-            <td class="py-2.5 px-4 text-sm text-sage-900 font-medium">${escapeHtml(ing.name)}</td>
+            <td class="py-2.5 px-4 text-sm text-sage-900 font-medium">
+              <div class="flex items-center gap-2">
+                <span>${escapeHtml(ing.name)}</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold ${hasStock ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}">${hasStock ? 'Còn' : 'Hết'}</span>
+              </div>
+            </td>
             <td class="py-2.5 px-3 text-xs sm:text-sm text-sage-500 text-right">${formatNum(ing.grams)} ${escapeHtml(unit)}</td>
             <td class="py-2.5 px-4 text-sm font-bold text-sage-700 text-right bg-sage-50/60">${formatNum(scaled)} ${escapeHtml(unit)}</td>
           </tr>
@@ -1185,7 +1370,6 @@
         { label: '1.5×', val: Math.round(base * 1.5) },
         { label: '2×', val: base * 2 },
       ];
-
       const totalBaseGrams = rec.ingredients.reduce((a, b) => a + ((b.unit || 'g').toLowerCase() === 'g' ? b.grams : 0), 0);
 
       document.getElementById('recipe-detail').innerHTML = `
@@ -1198,36 +1382,38 @@
             <h3 class="text-base sm:text-lg font-bold text-sage-900">${escapeHtml(rec.name)}</h3>
             <p class="text-xs sm:text-sm text-sage-600">${escapeHtml(rec.desc || '')}</p>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button onclick="openRecipeModal('${rec.id}')" class="px-3 py-1.5 rounded-lg bg-sage-50 hover:bg-sage-100 text-sage-700 border border-sage-200 text-xs font-semibold transition">Sửa</button>
-            <button onclick="deleteRecipe('${rec.id}')" class="px-3 py-1.5 rounded-lg bg-white hover:bg-red-50 text-red-600 border border-sage-200 text-xs font-semibold transition">Xóa</button>
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+            <button onclick="toggleMealPlan('${rec.id}', ${currentGrams})" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 ${isPlanned ? 'bg-sage-700 text-white border-sage-700' : 'bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100'}">
+              <input type="checkbox" ${isPlanned ? 'checked' : ''} class="pointer-events-none w-3.5 h-3.5 rounded">
+              <span>Chọn nấu</span>
+            </button>
+            <button onclick="openRecipeModal('${rec.id}')" class="px-3 py-1.5 rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-700 border border-sage-200 text-xs font-semibold transition">Sửa</button>
+            <button onclick="deleteRecipe('${rec.id}')" class="px-3 py-1.5 rounded-xl bg-white hover:bg-red-50 text-red-600 border border-sage-200 text-xs font-semibold transition">Xóa</button>
           </div>
         </div>
 
-        <!-- Meat/Base Scaler Control -->
         <div class="p-4 sm:p-5 bg-sage-50 border-b border-sage-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <label for="meat-input" class="block text-xs font-bold text-sage-800 mb-1">Khối lượng nguyên liệu chính muốn làm (gram)</label>
+            <label for="meat-input" class="block text-xs font-bold text-sage-800 mb-1">Khối lượng chuẩn món (gram) ${isPlanned ? '<span class="text-emerald-700">(đang áp dụng cho Món sắp làm)</span>' : ''}</label>
             <div class="flex items-center gap-2">
-              <input type="number" id="meat-input" min="10" step="50" value="${targetMeatGrams}" oninput="updateMeatScale(this.value)" class="w-32 px-3 py-2 rounded-xl bg-white border border-sage-300 text-sm font-bold text-sage-900 focus:outline-none focus:ring-2 focus:ring-sage-500">
-              <span class="text-xs text-sage-600 font-medium">gram (tỷ lệ: ×${(Math.round(ratio * 100) / 100)})</span>
+              <input type="number" id="meat-input" min="10" step="50" value="${currentGrams}" onchange="applyRecipeScale('${rec.id}', this.value)" class="w-32 px-3 py-2 rounded-xl bg-white border border-sage-300 text-sm font-bold text-sage-900 focus:outline-none focus:ring-2 focus:ring-sage-500">
+              <span class="text-xs text-sage-600 font-medium">gram (×${(Math.round(ratio * 100) / 100)})</span>
             </div>
           </div>
           <div class="flex flex-wrap gap-1.5">
             ${quickMults.map(m => `
-              <button onclick="updateMeatScale(${m.val})" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${Number(targetMeatGrams) === m.val ? 'bg-sage-600 text-white border-sage-600' : 'bg-white text-sage-700 border-sage-200 hover:bg-sage-100'}">${m.label} (${m.val}g)</button>
+              <button onclick="applyRecipeScale('${rec.id}', ${m.val})" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${Number(currentGrams) === m.val ? 'bg-sage-600 text-white border-sage-600' : 'bg-white text-sage-700 border-sage-200 hover:bg-sage-100'}">${m.label} (${m.val}g)</button>
             `).join('')}
           </div>
         </div>
 
-        <!-- Table -->
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="bg-white text-[11px] uppercase tracking-wider text-sage-500 border-b border-sage-200">
-                <th class="py-2.5 px-4 font-semibold">Nguyên liệu</th>
+                <th class="py-2.5 px-4 font-semibold">Nguyên liệu (đối chiếu kho)</th>
                 <th class="py-2.5 px-3 font-semibold text-right">Chuẩn (${base}g)</th>
-                <th class="py-2.5 px-4 font-semibold text-right text-sage-700 bg-sage-50/60">Cần dùng (${targetMeatGrams}g)</th>
+                <th class="py-2.5 px-4 font-semibold text-right text-sage-700 bg-sage-50/60">Cần dùng (${currentGrams}g)</th>
               </tr>
             </thead>
             <tbody>${rowsHtml}</tbody>
@@ -1246,24 +1432,21 @@
 
     function selectRecipe(id) {
       activeRecipeId = id;
-      const rec = state.recipes.find(r => r.id === id);
-      if (rec) targetMeatGrams = rec.baseMeat || 1000;
       renderRecipes();
     }
 
-    function updateMeatScale(val) {
-      targetMeatGrams = Math.max(0, Number(val) || 0);
+    function applyRecipeScale(recipeId, val) {
+      const rec = state.recipes.find(r => r.id === recipeId);
+      if (!rec) return;
+      const grams = Math.max(10, Number(val) || rec.baseMeat || 1000);
+      state.mealPlan[recipeId] = grams;
+      saveState();
       renderRecipes();
-      const inp = document.getElementById('meat-input');
-      if (inp && document.activeElement !== inp) {
-        inp.value = targetMeatGrams;
-      }
     }
 
     function openRecipeModal(editId = null) {
       const catSel = document.getElementById('rec-category');
       catSel.innerHTML = RECIPE_CATEGORIES.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
-
       const modal = document.getElementById('recipe-modal');
       if (editId) {
         const rec = state.recipes.find(r => r.id === editId);
@@ -1313,8 +1496,7 @@
         const parts = line.split(':');
         if (parts.length < 2) return null;
         const n = parts[0].trim();
-        const rhs = parts.slice(1).join(':').trim();
-        const match = rhs.match(/^([\d.,]+)\s*(.*)$/);
+        const match = parts.slice(1).join(':').trim().match(/^([\d.,]+)\s*(.*)$/);
         if (!n || !match) return null;
         const g = parseFloat(match[1].replace(',', '.'));
         const unit = match[2].trim() || 'g';
@@ -1323,39 +1505,22 @@
       }).filter(Boolean);
 
       if (ingredients.length === 0) {
-        showToast('Vui lòng nhập ít nhất 1 nguyên liệu đúng định dạng "Tên: số lượng đơn vị"');
+        showToast('Nhập ít nhất 1 nguyên liệu đúng định dạng "Tên: số lượng đơn vị"');
         return;
       }
-
       const steps = rawSteps ? rawSteps.split('\n').map(s => s.trim()).filter(Boolean) : [];
 
       if (editId) {
         const rec = state.recipes.find(r => r.id === editId);
         if (rec) {
-          rec.name = name;
-          rec.category = category;
-          rec.prepTime = prepTime;
-          rec.baseMeat = baseMeat;
-          rec.desc = desc;
-          rec.ingredients = ingredients;
-          rec.steps = steps;
-          targetMeatGrams = baseMeat;
+          rec.name = name; rec.category = category; rec.prepTime = prepTime;
+          rec.baseMeat = baseMeat; rec.desc = desc; rec.ingredients = ingredients; rec.steps = steps;
         }
         showToast(`Đã cập nhật "${name}"`);
       } else {
         const newId = 'ct_' + Date.now();
-        state.recipes.push({
-          id: newId,
-          name,
-          category,
-          prepTime,
-          desc: desc || `Mốc chuẩn ${baseMeat}g.`,
-          baseMeat,
-          ingredients,
-          steps
-        });
+        state.recipes.push({ id: newId, name, category, prepTime, desc: desc || `Mốc chuẩn ${baseMeat}g.`, baseMeat, ingredients, steps });
         activeRecipeId = newId;
-        targetMeatGrams = baseMeat;
         filterRecipeCat = 'all';
         filterRecipeTime = 'all';
         showToast(`Đã thêm "${name}"`);
@@ -1369,72 +1534,82 @@
       const rec = state.recipes.find(r => r.id === id);
       if (!rec) return;
       state.recipes = state.recipes.filter(r => r.id !== id);
-      if (activeRecipeId === id && state.recipes.length > 0) {
-        activeRecipeId = state.recipes[0].id;
-      }
+      delete state.mealPlan[id];
+      if (activeRecipeId === id && state.recipes.length > 0) activeRecipeId = state.recipes[0].id;
       saveState();
       renderRecipes();
       showToast(`Đã xóa "${rec.name}"`);
     }
 
-    // ==================== TAB 3: ĐI CHỢ ====================
-    function getShoppingItems() {
-      const includeLow = document.getElementById('include-low-stock').checked;
-      return state.ingredients.filter(i => {
-        if (i.status === 'Hết - Cần mua') return true;
-        if (includeLow && i.status === 'Sắp hết') return true;
-        return false;
-      });
-    }
-
-    function toggleShoppingCheck(id) {
-      state.shoppingChecked[id] = !state.shoppingChecked[id];
+    // ==================== TAB 3: ĐI CHỢ THÔNG MINH ====================
+    function toggleShoppingCheck(key) {
+      state.shoppingChecked[key] = !state.shoppingChecked[key];
       saveState();
       renderShopping();
     }
 
-    function markAllBought() {
-      const items = getShoppingItems();
-      if (items.length === 0) {
-        showToast('Không có món nào cần đánh dấu');
+    function markBoughtToStock() {
+      const { needBuy } = computeShoppingPlan();
+      const showAllOut = document.getElementById('show-all-out-stock').checked;
+      let count = 0;
+
+      if (showAllOut) {
+        state.ingredients.forEach(item => {
+          if (!item.inStock && state.shoppingChecked[`stock_${item.id}`]) {
+            item.inStock = true;
+            delete state.shoppingChecked[`stock_${item.id}`];
+            count++;
+          }
+        });
+      } else {
+        needBuy.forEach(entry => {
+          if (state.shoppingChecked[entry.aggKey]) {
+            let stockItem = state.ingredients.find(i => normalizeNameKey(i.name) === normalizeNameKey(entry.name));
+            if (stockItem) {
+              stockItem.inStock = true;
+            } else {
+              state.ingredients.push({
+                id: 'i_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                name: entry.name,
+                group: GROUPS[5],
+                unit: entry.unit || 'g',
+                inStock: true,
+                qtyNote: ''
+              });
+            }
+            delete state.shoppingChecked[entry.aggKey];
+            count++;
+          }
+        });
+      }
+
+      if (count === 0) {
+        showToast('Hãy tích chọn các món đã mua trước khi bấm');
         return;
       }
-      items.forEach(i => {
-        i.status = 'Còn';
-        delete state.shoppingChecked[i.id];
-      });
       saveState();
       renderShopping();
-      showToast(`Đã chuyển ${items.length} món về trạng thái "Còn"`);
+      showToast(`Đã bật "Còn" trong kho cho ${count} món`);
     }
 
     function copyShoppingList() {
-      const items = getShoppingItems();
-      if (items.length === 0) {
-        showToast('Danh sách đi chợ đang trống');
+      const { needBuy } = computeShoppingPlan();
+      if (needBuy.length === 0) {
+        showToast('Không có món nào cần mua');
         return;
       }
-      const grouped = {};
-      items.forEach(i => {
-        if (!grouped[i.group]) grouped[i.group] = [];
-        grouped[i.group].push(i);
-      });
       let text = '🛒 DANH SÁCH ĐI CHỢ BẾP VIỆT:\n';
-      Object.keys(grouped).sort((a, b) => a.localeCompare(b, 'vi')).forEach(g => {
-        text += `\n${g}\n`;
-        grouped[g].forEach(i => {
-          const check = state.shoppingChecked[i.id] ? '[x]' : '[ ]';
-          text += `${check} ${i.name} (${i.unit}) - ${i.status}\n`;
-        });
+      needBuy.forEach(item => {
+        const mark = state.shoppingChecked[item.aggKey] ? '[x]' : '[ ]';
+        text += `${mark} ${item.name} — ${formatNum(item.totalAmount)} ${item.unit}\n`;
       });
-
       const ta = document.createElement('textarea');
       ta.value = text;
       document.body.appendChild(ta);
       ta.select();
       try {
         document.execCommand('copy');
-        showToast('Đã sao chép danh sách đi chợ!');
+        showToast('Đã sao chép danh sách cho Zalo!');
       } catch (e) {
         showToast('Không thể sao chép tự động');
       }
@@ -1442,55 +1617,132 @@
     }
 
     function renderShopping() {
-      const items = getShoppingItems();
-      const subtitle = document.getElementById('shopping-subtitle');
-      subtitle.textContent = items.length > 0
-        ? `Hiện có ${items.length} món trong danh sách cần mua.`
-        : 'Tất cả nguyên liệu đều đã đầy đủ!';
+      const { planEntries, needBuy, haveInStock } = computeShoppingPlan();
+      const showHave = document.getElementById('show-in-stock').checked;
+      const showAllOut = document.getElementById('show-all-out-stock').checked;
 
-      const listEl = document.getElementById('shopping-list');
-      if (items.length === 0) {
-        listEl.innerHTML = `
-          <div class="bg-white rounded-2xl border border-sage-200 p-10 text-center space-y-2">
-            <div class="text-3xl">🥬</div>
-            <p class="font-semibold text-sage-800">Kho bếp đang đầy đủ!</p>
-            <p class="text-xs text-sage-500">Khi bạn đổi trạng thái nguyên liệu sang "Hết - Cần mua", món sẽ tự động xuất hiện ở đây.</p>
+      // Render meal plan chips
+      const mpEl = document.getElementById('shopping-meal-plan');
+      if (planEntries.length === 0) {
+        mpEl.innerHTML = `
+          <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="text-xs text-amber-900">Bạn chưa chọn <strong>Món sắp làm</strong> nào.</div>
+            <button onclick="switchTab('recipes')" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold w-fit">Chọn món ngay →</button>
           </div>
         `;
+      } else {
+        const totalMins = planEntries.reduce((s, x) => s + (x.rec.prepTime || 30), 0);
+        mpEl.innerHTML = `
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-semibold text-sage-700 mr-1">Món sắp làm (⏱ ~${totalMins}p):</span>
+            ${planEntries.map(({ rec, targetGrams }) => `
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-sage-100 text-sage-800 border border-sage-200">${escapeHtml(rec.name.split(' - ')[0])} (${targetGrams}g)</span>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      const needEl = document.getElementById('shopping-need-list');
+      const haveEl = document.getElementById('shopping-have-list');
+
+      if (showAllOut) {
+        const outItems = state.ingredients.filter(i => !i.inStock);
+        document.getElementById('shopping-subtitle').textContent = `Đang xem toàn bộ ${outItems.length} món Hết trong kho (chế độ dự trữ).`;
+        needEl.innerHTML = outItems.length === 0
+          ? `<div class="bg-white rounded-2xl border border-sage-200 p-8 text-center text-sm text-sage-600">Kho bếp đã đầy đủ, không có món nào Hết!</div>`
+          : `
+            <div class="bg-white rounded-2xl border border-sage-200 shadow-sm overflow-hidden">
+              <div class="px-4 py-2.5 bg-red-50 border-b border-red-100 font-bold text-xs sm:text-sm text-red-800">Tất cả món đang Hết trong kho (${outItems.length})</div>
+              <div>
+                ${outItems.map(item => {
+                  const key = `stock_${item.id}`;
+                  const checked = !!state.shoppingChecked[key];
+                  return `
+                    <label class="flex items-center justify-between gap-3 px-4 py-3 border-t border-sage-100 cursor-pointer hover:bg-sage-50/50">
+                      <div class="flex items-center gap-3 min-w-0">
+                        <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleShoppingCheck('${key}')" class="w-5 h-5 rounded border-sage-300 text-sage-600">
+                        <div class="min-w-0">
+                          <div class="text-sm font-medium truncate ${checked ? 'line-through text-sage-400' : 'text-sage-900'}">${escapeHtml(item.name)}</div>
+                          <div class="text-[11px] text-sage-500">${escapeHtml(item.group)}</div>
+                        </div>
+                      </div>
+                      <span class="text-xs font-semibold text-red-700 bg-red-50 px-2.5 py-0.5 rounded-full border border-red-200 shrink-0">${escapeHtml(item.unit)}</span>
+                    </label>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        haveEl.innerHTML = '';
         return;
       }
 
-      const grouped = {};
-      items.forEach(i => {
-        if (!grouped[i.group]) grouped[i.group] = [];
-        grouped[i.group].push(i);
-      });
+      document.getElementById('shopping-subtitle').textContent = planEntries.length > 0
+        ? `Cần mua ${needBuy.length} món · Đã có trong kho ${haveInStock.length} món.`
+        : 'Chọn món trong Sổ công thức để tự động tính nguyên liệu cần mua.';
 
-      listEl.innerHTML = Object.keys(grouped).sort((a, b) => a.localeCompare(b, 'vi')).map(g => `
-        <div class="bg-white rounded-2xl border border-sage-200 shadow-sm overflow-hidden">
-          <div class="px-4 py-2.5 bg-sage-50 flex items-center justify-between">
-            <h3 class="text-xs sm:text-sm font-bold text-sage-800">${escapeHtml(g)}</h3>
-            <span class="text-xs font-semibold text-sage-500">${grouped[g].length} món</span>
+      if (planEntries.length === 0) {
+        needEl.innerHTML = '';
+        haveEl.innerHTML = '';
+        return;
+      }
+
+      if (needBuy.length === 0) {
+        needEl.innerHTML = `
+          <div class="bg-white rounded-2xl border border-emerald-200 p-8 text-center space-y-1.5">
+            <div class="text-3xl">🎉</div>
+            <p class="font-bold text-emerald-800">Đủ nguyên liệu cho toàn bộ món sắp làm!</p>
+            <p class="text-xs text-sage-600">Tất cả nguyên liệu cần dùng đều đang ở trạng thái Còn trong kho.</p>
           </div>
-          <div>
-            ${grouped[g].map(item => {
-              const checked = !!state.shoppingChecked[item.id];
-              return `
-                <label class="flex items-center justify-between gap-3 px-4 py-3 border-t border-sage-100 cursor-pointer hover:bg-sage-50/50 transition select-none">
-                  <div class="flex items-center gap-3 min-w-0">
-                    <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleShoppingCheck('${item.id}')" class="w-5 h-5 rounded border-sage-300 text-sage-600 focus:ring-sage-500 shrink-0">
-                    <div class="min-w-0">
-                      <div class="text-sm font-medium truncate ${checked ? 'line-through text-sage-400' : 'text-sage-900'}">${escapeHtml(item.name)}</div>
-                      <div class="text-[11px] text-sage-500">Đơn vị: ${escapeHtml(item.unit)}</div>
+        `;
+      } else {
+        needEl.innerHTML = `
+          <div class="bg-white rounded-2xl border border-sage-200 shadow-sm overflow-hidden">
+            <div class="px-4 py-2.5 bg-red-50 border-b border-red-100 flex items-center justify-between">
+              <h3 class="text-xs sm:text-sm font-bold text-red-800">Danh sách cần mua (${needBuy.length})</h3>
+              <span class="text-[11px] text-red-700">Đã cộng gộp theo món sắp làm</span>
+            </div>
+            <div>
+              ${needBuy.map(item => {
+                const checked = !!state.shoppingChecked[item.aggKey];
+                return `
+                  <label class="flex items-start justify-between gap-3 px-4 py-3 border-t border-sage-100 cursor-pointer hover:bg-sage-50/50">
+                    <div class="flex items-start gap-3 min-w-0">
+                      <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleShoppingCheck('${item.aggKey.replace(/'/g, "\\'")}')" class="mt-0.5 w-5 h-5 rounded border-sage-300 text-sage-600 shrink-0">
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold ${checked ? 'line-through text-sage-400' : 'text-sage-900'}">${escapeHtml(item.name)}</div>
+                        <div class="text-[11px] text-sage-500 truncate">${escapeHtml(item.recipes.join(', '))}</div>
+                      </div>
                     </div>
-                  </div>
-                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border shrink-0 ${getStatusBadgeClass(item.status)}">${escapeHtml(item.status)}</span>
-                </label>
-              `;
-            }).join('')}
+                    <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-red-50 text-red-700 border border-red-200 shrink-0">${formatNum(item.totalAmount)} ${escapeHtml(item.unit)}</span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
           </div>
-        </div>
-      `).join('');
+        `;
+      }
+
+      if (showHave && haveInStock.length > 0) {
+        haveEl.innerHTML = `
+          <div class="bg-white rounded-2xl border border-emerald-200 shadow-sm overflow-hidden">
+            <div class="px-4 py-2.5 bg-emerald-50 border-b border-emerald-100 font-bold text-xs sm:text-sm text-emerald-800">Đã có trong kho (${haveInStock.length})</div>
+            <div>
+              ${haveInStock.map(item => `
+                <div class="flex items-center justify-between gap-3 px-4 py-2.5 border-t border-emerald-100 text-sm">
+                  <div class="min-w-0">
+                    <div class="font-medium text-emerald-900 truncate">${escapeHtml(item.name)}</div>
+                    <div class="text-[11px] text-sage-500 truncate">${escapeHtml(item.recipes.join(', '))}</div>
+                  </div>
+                  <span class="text-xs font-semibold text-emerald-700 shrink-0">Cần ${formatNum(item.totalAmount)} ${escapeHtml(item.unit)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        haveEl.innerHTML = '';
+      }
     }
 
     // ==================== SAO LƯU / KHÔI PHỤC JSON ====================
@@ -1500,12 +1752,12 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'backup_bep_viet.json';
+      a.download = 'backup_bep_viet_v2.json';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('Đã tải file backup_bep_viet.json');
+      showToast('Đã tải file backup_bep_viet_v2.json');
     }
 
     function importJSON(event) {
@@ -1518,9 +1770,14 @@
           if (!Array.isArray(parsed.ingredients) || !Array.isArray(parsed.recipes)) {
             throw new Error('Invalid format');
           }
-          state.ingredients = parsed.ingredients;
-          state.recipes = parsed.recipes;
-          state.shoppingChecked = parsed.shoppingChecked || {};
+          state.ingredients = parsed.ingredients.map(i => ({
+            ...i,
+            inStock: i.inStock !== undefined ? Boolean(i.inStock) : (i.status === 'Còn'),
+            qtyNote: i.qtyNote || ''
+          }));
+          state.recipes = parsed.recipes.map(normalizeRecipe);
+          state.mealPlan = parsed.mealPlan && typeof parsed.mealPlan === 'object' ? parsed.mealPlan : {};
+          state.shoppingChecked = parsed.shoppingChecked && typeof parsed.shoppingChecked === 'object' ? parsed.shoppingChecked : {};
           saveState();
           renderCategoryFilters();
           switchTab(activeTab);
@@ -1548,16 +1805,18 @@
     function confirmReset() {
       state.ingredients = JSON.parse(JSON.stringify(DEFAULT_INGREDIENTS));
       state.recipes = JSON.parse(JSON.stringify(DEFAULT_RECIPES));
+      state.mealPlan = {};
       state.shoppingChecked = {};
       activeRecipeId = 'ct1';
-      targetMeatGrams = 1000;
       filterGroup = 'all';
-      filterStatus = 'all';
+      filterStock = 'all';
+      filterRecipeCat = 'all';
+      filterRecipeTime = 'all';
       saveState();
       closeResetModal();
       renderCategoryFilters();
       switchTab(activeTab);
-      showToast('Đã khôi phục dữ liệu mặc định');
+      showToast('Đã khôi phục mặc định (kho = Hết)');
     }
 
     // ==================== TIỆN ÍCH ====================
