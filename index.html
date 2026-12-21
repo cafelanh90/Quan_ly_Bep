@@ -10,7 +10,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- Tailwind Config: Warm Sage / Olive Kitchen Theme -->
   <script>
     tailwind.config = {
       theme: {
@@ -34,7 +33,7 @@
           }
         }
       }
-    }
+    };
   </script>
   <style>
     body {
@@ -71,15 +70,15 @@
 
       <!-- Desktop Navigation -->
       <nav class="hidden md:flex items-center bg-sage-50 p-1 rounded-xl border border-sage-200">
-        <button onclick="switchTab('pantry')" id="desk-tab-pantry" class="px-4 py-1.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5">
+        <button type="button" onclick="switchTab('pantry')" id="desk-tab-pantry" class="px-4 py-1.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5">
           <span>Kho nguyên liệu</span>
           <span id="desk-pantry-badge" class="px-1.5 py-0.5 text-[11px] font-bold bg-emerald-100 text-emerald-800 rounded-full leading-none">0</span>
         </button>
-        <button onclick="switchTab('recipes')" id="desk-tab-recipes" class="px-4 py-1.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5">
+        <button type="button" onclick="switchTab('recipes')" id="desk-tab-recipes" class="px-4 py-1.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5">
           <span>Sổ công thức</span>
           <span id="desk-plan-badge" class="hidden px-1.5 py-0.5 text-[11px] font-bold bg-sage-700 text-white rounded-full leading-none">0</span>
         </button>
-        <button onclick="switchTab('shopping')" id="desk-tab-shopping" class="px-4 py-1.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5">
+        <button type="button" onclick="switchTab('shopping')" id="desk-tab-shopping" class="px-4 py-1.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5">
           <span>Đi chợ</span>
           <span id="desk-shop-badge" class="hidden px-1.5 py-0.5 text-[11px] font-bold bg-red-500 text-white rounded-full leading-none">0</span>
         </button>
@@ -87,7 +86,7 @@
 
       <!-- Backup / Reset Actions -->
       <div class="flex items-center gap-1.5 shrink-0">
-        <button onclick="exportJSON()" title="Xuất file sao lưu JSON" class="p-2 rounded-lg bg-sage-50 hover:bg-sage-100 text-sage-700 border border-sage-200 transition flex items-center gap-1 text-xs font-medium">
+        <button type="button" onclick="exportJSON()" title="Xuất file sao lưu JSON" class="p-2 rounded-lg bg-sage-50 hover:bg-sage-100 text-sage-700 border border-sage-200 transition flex items-center gap-1 text-xs font-medium">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
           </svg>
@@ -100,7 +99,7 @@
           <span class="hidden sm:inline">Nhập JSON</span>
           <input type="file" id="import-file" accept=".json" class="hidden" onchange="importJSON(event)">
         </label>
-        <button onclick="openResetModal()" title="Khôi phục dữ liệu mặc định" class="p-2 rounded-lg bg-white hover:bg-red-50 text-sage-500 hover:text-red-600 border border-sage-200 transition">
+        <button type="button" onclick="openResetModal()" title="Đặt lại mặc định" class="p-2 rounded-lg bg-white hover:bg-red-50 text-sage-500 hover:text-red-600 border border-sage-200 transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
           </svg>
@@ -122,7 +121,7 @@
           </svg>
           <input type="text" id="pantry-search" oninput="renderPantry()" placeholder="Tìm nhanh nguyên liệu (ví dụ: thịt, nước mắm, tỏi...)" class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-sage-200 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500 shadow-sm">
         </div>
-        <button onclick="openIngredientModal()" class="px-4 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-sm font-semibold shadow-sm transition flex items-center justify-center gap-1.5 shrink-0">
+        <button type="button" onclick="openIngredientModal()" class="px-4 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-sm font-semibold shadow-sm transition flex items-center justify-center gap-1.5 shrink-0">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
           </svg>
@@ -133,43 +132,43 @@
       <!-- Bulk Actions + Stock Filter -->
       <div class="bg-white rounded-2xl border border-sage-200 p-3.5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2">
-          <button onclick="setStockFilter('all')" id="sf-all" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition"></button>
-          <button onclick="setStockFilter('in')" id="sf-in" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition"></button>
-          <button onclick="setStockFilter('out')" id="sf-out" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition"></button>
+          <button type="button" onclick="setStockFilter('all')" id="sf-all" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition"></button>
+          <button type="button" onclick="setStockFilter('in')" id="sf-in" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition"></button>
+          <button type="button" onclick="setStockFilter('out')" id="sf-out" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition"></button>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <button onclick="setAllStock(false)" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-semibold transition">
+          <button type="button" onclick="setAllStock(false)" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-semibold transition">
             Đặt lại tất cả = Hết
           </button>
-          <button onclick="setAllStock(true)" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold transition">
+          <button type="button" onclick="setAllStock(true)" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold transition">
             Đánh dấu tất cả = Còn
           </button>
         </div>
       </div>
 
-      <!-- Group Horizontal Scroll Filter -->
+      <!-- Group Filter Pills -->
       <div id="category-filters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
 
       <p class="text-xs text-sage-600">
-        Mặc định toàn bộ kho là <span class="font-semibold text-red-700">Hết</span>. Chỉ cần <strong>1 chạm</strong> vào nút bên phải để bật <span class="font-semibold text-emerald-700">Còn</span> (hoặc nhập số lượng tùy chọn).
+        Mặc định toàn bộ kho là <span class="font-semibold text-red-700">Hết</span>. Chỉ cần <strong>1 chạm</strong> vào nút bên phải để bật <span class="font-semibold text-emerald-700">Còn</span> (có thể nhập thêm ghi chú số lượng).
       </p>
 
       <!-- Ingredient List -->
       <div id="pantry-list" class="space-y-4"></div>
     </section>
 
-    <!-- ==================== TAB 2: SỔ CÔNG THỨC ==================== -->
+    <!-- ==================== TAB 2: SỔ CÔNG THỨC & MÓN SẮP LÀM ==================== -->
     <section id="tab-recipes" class="tab-content hidden space-y-4">
-      <!-- Meal Plan / Cook Queue Banner -->
+      <!-- Meal Plan Panel -->
       <div id="meal-plan-panel" class="bg-white rounded-2xl border border-sage-300 p-4 shadow-sm space-y-3"></div>
 
       <!-- Header + Add Recipe -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div>
           <h2 class="text-lg font-bold text-sage-900">Sổ công thức Bếp Việt</h2>
-          <p class="text-xs text-sage-600">Chọn "Món sắp làm" để hệ thống tự đối chiếu kho & lập danh sách đi chợ</p>
+          <p class="text-xs text-sage-600">Chạm vào tên món để sổ chi tiết & nhân tỷ lệ. Chọn nấu để tự lập danh sách đi chợ.</p>
         </div>
-        <button onclick="openRecipeModal()" class="px-4 py-2 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-sm font-semibold shadow-sm transition flex items-center justify-center gap-1.5 shrink-0">
+        <button type="button" onclick="openRecipeModal()" class="px-4 py-2 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-sm font-semibold shadow-sm transition flex items-center justify-center gap-1.5 shrink-0">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
           </svg>
@@ -187,19 +186,23 @@
 
       <!-- Category & Time Filters -->
       <div id="recipe-category-filters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
-      <div class="flex flex-wrap items-center gap-1.5">
-        <span class="text-xs font-semibold text-sage-600 mr-1">⏱ Thời gian:</span>
-        <button onclick="setRecipeTimeFilter('all')" id="rt-all" class="px-3 py-1 rounded-full text-xs font-semibold border transition"></button>
-        <button onclick="setRecipeTimeFilter('short')" id="rt-short" class="px-3 py-1 rounded-full text-xs font-semibold border transition"></button>
-        <button onclick="setRecipeTimeFilter('medium')" id="rt-medium" class="px-3 py-1 rounded-full text-xs font-semibold border transition"></button>
-        <button onclick="setRecipeTimeFilter('long')" id="rt-long" class="px-3 py-1 rounded-full text-xs font-semibold border transition"></button>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-xs font-semibold text-sage-600 mr-1">⏱ Thời gian:</span>
+          <button type="button" onclick="setRecipeTimeFilter('all')" id="rt-all" class="px-3 py-1 rounded-full text-xs font-semibold border transition"></button>
+          <button type="button" onclick="setRecipeTimeFilter('short')" id="rt-short" class="px-3 py-1 rounded-full text-xs font-semibold border transition"></button>
+          <button type="button" onclick="setRecipeTimeFilter('medium')" id="rt-medium" class="px-3 py-1 rounded-full text-xs font-semibold border transition"></button>
+          <button type="button" onclick="setRecipeTimeFilter('long')" id="rt-long" class="px-3 py-1 rounded-full text-xs font-semibold border transition"></button>
+        </div>
+        <button type="button" onclick="collapseAllRecipes()" id="collapse-all-btn" class="hidden px-3 py-1.5 rounded-xl bg-white hover:bg-sage-50 text-sage-700 border border-sage-200 text-xs font-semibold transition">
+          Thu gọn tất cả
+        </button>
       </div>
 
-      <!-- Recipe Tabs -->
-      <div id="recipe-selector" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      <div id="recipe-count-label" class="text-xs font-semibold text-sage-600"></div>
 
-      <!-- Active Recipe Card -->
-      <div id="recipe-detail" class="bg-white rounded-2xl border border-sage-200 shadow-sm overflow-hidden"></div>
+      <!-- Collapsible Recipe List -->
+      <div id="recipe-list" class="space-y-2.5"></div>
     </section>
 
     <!-- ==================== TAB 3: ĐI CHỢ THÔNG MINH ==================== -->
@@ -208,44 +211,37 @@
         <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
           <div>
             <h2 class="text-lg font-bold text-sage-900">Danh sách đi chợ thông minh</h2>
-            <p class="text-xs text-sage-600" id="shopping-subtitle">Chỉ gom nguyên liệu từ các món đang chọn trong "Món sắp làm" và đối chiếu với kho</p>
+            <p class="text-xs text-sage-600" id="shopping-subtitle">Tự động gom nguyên liệu từ các món sắp làm và đối chiếu với kho.</p>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <label class="flex items-center gap-2 text-xs font-medium text-sage-800 bg-sage-50 px-3 py-2 rounded-xl border border-sage-200 cursor-pointer select-none">
-              <input type="checkbox" id="show-in-stock" onchange="renderShopping()" class="w-4 h-4 rounded text-sage-600 focus:ring-sage-500">
-              <span>Hiện món "Đã có trong kho"</span>
-            </label>
-            <label class="flex items-center gap-2 text-xs font-medium text-sage-800 bg-sage-50 px-3 py-2 rounded-xl border border-sage-200 cursor-pointer select-none">
-              <input type="checkbox" id="show-all-out-stock" onchange="renderShopping()" class="w-4 h-4 rounded text-sage-600 focus:ring-sage-500">
-              <span>Xem toàn bộ món Hết trong kho</span>
-            </label>
-          </div>
+          <label class="flex items-center gap-2 text-xs font-medium text-sage-800 bg-sage-50 px-3 py-2 rounded-xl border border-sage-200 cursor-pointer select-none shrink-0">
+            <input type="checkbox" id="show-in-stock" onchange="renderShopping()" class="w-4 h-4 rounded text-sage-600 focus:ring-sage-500">
+            <span>Hiện mục "Đã có trong kho"</span>
+          </label>
         </div>
 
-        <!-- Selected Meal Plan Chips on Shopping Tab -->
-        <div id="shopping-meal-plan" class="pt-1"></div>
+        <!-- Meal Plan Summary Chips -->
+        <div id="shopping-meal-plan"></div>
 
+        <!-- Actions -->
         <div class="flex flex-wrap gap-2 pt-1">
-          <button onclick="copyShoppingList()" class="px-4 py-2 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5">
+          <button type="button" onclick="copyShoppingList()" class="px-4 py-2 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
             </svg>
             Sao chép danh sách (Zalo)
           </button>
-          <button onclick="markBoughtToStock()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5">
-      <!-- Recipe Controls -->
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div id="recipe-count-label" class="text-xs font-semibold text-sage-600"></div>
-        <button onclick="collapseAllRecipes()" id="collapse-all-btn" class="hidden px-3 py-1.5 rounded-xl bg-white hover:bg-sage-50 text-sage-700 border border-sage-200 text-xs font-semibold transition">
-          Thu gọn tất cả
-        </button>
+          <button type="button" onclick="markAllNeededBought()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+            Đã mua xong tất cả (bật Còn)
+          </button>
+        </div>
       </div>
 
-      <!-- Meal Plan Panel (Món sắp làm) -->
-      <div id="meal-plan-panel" class="bg-white rounded-2xl border border-sage-200 shadow-sm overflow-hidden"></div>
-
-      <!-- Full Collapsible Recipe List -->
-      <div id="recipe-list" class="space-y-2.5"></div>
+      <!-- Shopping Lists -->
+      <div id="shopping-need-list" class="space-y-3"></div>
+      <div id="shopping-have-list" class="space-y-3"></div>
     </section>
 
   </main>
@@ -253,25 +249,25 @@
   <!-- Mobile Bottom Navigation -->
   <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-sage-200 z-30 shadow-[0_-2px_10px_rgba(0,0,0,0.04)]">
     <div class="grid grid-cols-3 h-16">
-      <button onclick="switchTab('pantry')" id="mob-tab-pantry" class="flex flex-col items-center justify-center gap-1 text-xs font-medium transition">
+      <button type="button" onclick="switchTab('pantry')" id="mob-tab-pantry" class="flex flex-col items-center justify-center gap-1 text-xs font-medium transition">
         <div class="relative">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
           </svg>
           <span id="mob-pantry-badge" class="hidden absolute -top-1.5 -right-3 min-w-[17px] h-[17px] px-1 text-[10px] font-bold bg-emerald-600 text-white rounded-full flex items-center justify-center leading-none">0</span>
         </div>
-        <span>Kho nguyên liệu</span>
+        <span>Kho</span>
       </button>
-      <button onclick="switchTab('recipes')" id="mob-tab-recipes" class="flex flex-col items-center justify-center gap-1 text-xs font-medium transition">
+      <button type="button" onclick="switchTab('recipes')" id="mob-tab-recipes" class="flex flex-col items-center justify-center gap-1 text-xs font-medium transition">
         <div class="relative">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
           </svg>
           <span id="mob-plan-badge" class="hidden absolute -top-1.5 -right-3 min-w-[17px] h-[17px] px-1 text-[10px] font-bold bg-sage-700 text-white rounded-full flex items-center justify-center leading-none">0</span>
         </div>
-        <span>Sổ công thức</span>
+        <span>Công thức</span>
       </button>
-      <button onclick="switchTab('shopping')" id="mob-tab-shopping" class="flex flex-col items-center justify-center gap-1 text-xs font-medium transition">
+      <button type="button" onclick="switchTab('shopping')" id="mob-tab-shopping" class="flex flex-col items-center justify-center gap-1 text-xs font-medium transition">
         <div class="relative">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
@@ -290,7 +286,7 @@
     <div class="bg-white rounded-2xl w-full max-w-md shadow-xl border border-sage-200 overflow-hidden">
       <div class="px-5 py-4 border-b border-sage-100 flex items-center justify-between">
         <h3 class="font-bold text-sage-900">Thêm nguyên liệu mới</h3>
-        <button onclick="closeIngredientModal()" class="text-sage-400 hover:text-sage-700 p-1">✕</button>
+        <button type="button" onclick="closeIngredientModal()" class="text-sage-400 hover:text-sage-700 p-1">✕</button>
       </div>
       <form onsubmit="saveNewIngredient(event)" class="p-5 space-y-3.5">
         <div>
@@ -327,13 +323,13 @@
     <div class="bg-white rounded-2xl w-full max-w-lg max-h-[90vh] flex flex-col shadow-xl border border-sage-200 overflow-hidden">
       <div class="px-5 py-4 border-b border-sage-100 flex items-center justify-between shrink-0">
         <h3 id="recipe-modal-title" class="font-bold text-sage-900">Thêm công thức mới</h3>
-        <button onclick="closeRecipeModal()" class="text-sage-400 hover:text-sage-700 p-1">✕</button>
+        <button type="button" onclick="closeRecipeModal()" class="text-sage-400 hover:text-sage-700 p-1">✕</button>
       </div>
       <form onsubmit="saveRecipe(event)" class="p-5 space-y-3.5 overflow-y-auto">
         <input type="hidden" id="rec-edit-id">
         <div>
           <label class="block text-xs font-semibold text-sage-700 mb-1">Tên công thức *</label>
-          <input type="text" id="rec-name" required placeholder="Ví dụ: CT 6 - Chả Bò Thì Là" class="w-full px-3.5 py-2 rounded-xl border border-sage-200 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500">
+          <input type="text" id="rec-name" required placeholder="Ví dụ: CT 6 - Chả Bò Thì Là" class="w-full px-3.5 py-2.5 rounded-xl border border-sage-200 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500">
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
@@ -351,11 +347,11 @@
         </div>
         <div>
           <label class="block text-xs font-semibold text-sage-700 mb-1">Mô tả ngắn / Ghi chú</label>
-          <input type="text" id="rec-desc" placeholder="Ví dụ: Món kho đậm đà đưa cơm cho cả nhà" class="w-full px-3.5 py-2 rounded-xl border border-sage-200 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500">
+          <input type="text" id="rec-desc" placeholder="Ví dụ: Món kho đậm đà đưa cơm" class="w-full px-3.5 py-2 rounded-xl border border-sage-200 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500">
         </div>
         <div>
           <label class="block text-xs font-semibold text-sage-700 mb-1">Nguyên liệu (Mỗi dòng 1 món: <span class="text-sage-900">Tên: số lượng đơn vị</span>)</label>
-          <textarea id="rec-ingredients" rows="6" required placeholder="Thịt heo xay: 700 g&#10;Thịt gà: 300 g&#10;Nước mắm: 50 g&#10;Trứng cút: 10 quả" class="w-full px-3.5 py-2 rounded-xl border border-sage-200 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-sage-500"></textarea>
+          <textarea id="rec-ingredients" rows="5" required placeholder="Thịt heo xay: 700 g&#10;Nước mắm ngon: 50 g" class="w-full px-3.5 py-2 rounded-xl border border-sage-200 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-sage-500"></textarea>
         </div>
         <div>
           <label class="block text-xs font-semibold text-sage-700 mb-1">Cách làm (không bắt buộc, mỗi bước 1 dòng)</label>
@@ -369,14 +365,14 @@
     </div>
   </div>
 
-  <!-- Modal: Xác nhận khôi phục mặc định -->
+  <!-- Modal: Xác nhận đặt lại mặc định -->
   <div id="reset-modal" class="fixed inset-0 bg-black/40 z-50 hidden items-center justify-center p-4 backdrop-blur-[1px]">
     <div class="bg-white rounded-2xl w-full max-w-sm shadow-xl border border-sage-200 p-5 space-y-4">
       <h3 class="font-bold text-sage-900 text-base">Khôi phục dữ liệu mặc định?</h3>
-      <p class="text-sm text-sage-700">Kho nguyên liệu sẽ về <strong>Hết</strong> toàn bộ, danh sách công thức về 15 món chuẩn và xóa kế hoạch món sắp làm. Nên bấm <strong>Xuất JSON</strong> trước nếu muốn lưu.</p>
+      <p class="text-sm text-sage-700">Toàn bộ kho sẽ về <strong>Hết</strong>, danh sách công thức về 15 món chuẩn và xóa kế hoạch món sắp làm.</p>
       <div class="flex gap-2 justify-end">
-        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl border border-sage-200 text-sage-700 text-sm font-medium hover:bg-sage-50">Hủy</button>
-        <button onclick="confirmReset()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold">Khôi phục</button>
+        <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-xl border border-sage-200 text-sage-700 text-sm font-medium hover:bg-sage-50">Hủy</button>
+        <button type="button" onclick="confirmReset()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold">Khôi phục</button>
       </div>
     </div>
   </div>
@@ -384,10 +380,9 @@
   <!-- Toast -->
   <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-sage-900 text-white text-xs sm:text-sm font-medium shadow-lg transition-all duration-200 opacity-0 pointer-events-none"></div>
 
-    // ==================== DỮ LIỆU MẶC ĐỊNH ====================
-    const STORAGE_KEY = 'bep_viet_app_v1';
-    const STORAGE_KEY = 'bep_viet_app_v2_out_default';
-    const LEGACY_STORAGE_KEY = 'bep_viet_app_v1';
+  <!-- SINGLE CLEAN SCRIPT BLOCK -->
+  <script>
+    const STORAGE_KEY = 'bep_viet_app_v3';
 
     const GROUPS = [
       '1. Thịt, trứng và hải sản',
@@ -410,7 +405,6 @@
       'Nước chấm'
     ];
 
-    // Toàn bộ nguyên liệu mặc định inStock: false (HẾT)
     const DEFAULT_INGREDIENTS = [
       { id: 'i1', name: 'Ba rọi (ba chỉ)', group: GROUPS[0], unit: 'g', inStock: false, qtyNote: '' },
       { id: 'i2', name: 'Nạc vai', group: GROUPS[0], unit: 'g', inStock: false, qtyNote: '' },
@@ -501,7 +495,7 @@
       { id: 'i81', name: 'Tinh bột khoai tây', group: GROUPS[6], unit: 'g', inStock: false, qtyNote: '' },
       { id: 'i82', name: 'Bột mì', group: GROUPS[6], unit: 'g', inStock: false, qtyNote: '' },
       { id: 'i83', name: 'Bột nở (Baking powder)', group: GROUPS[6], unit: 'g', inStock: false, qtyNote: '' },
-      { id: 'i84', name: 'Baking soda', group: GROUPS[6], unit: 'g', inStock: false, qtyNote: '' },
+      { id: 'i84', name: 'Baking soda', group: GROUPS[6], unit: 'g', inStock: false, qtyNote: '' }
     ];
 
     const DEFAULT_RECIPES = [
@@ -522,9 +516,12 @@
           { name: 'Tiêu đen xay', grams: 2.5, unit: 'g' },
           { name: 'Bột tỏi', grams: 9, unit: 'g' },
           { name: 'Bột quế', grams: 2.5, unit: 'g' },
-          { name: 'Tinh bột bắp', grams: 16, unit: 'g' },
+          { name: 'Tinh bột bắp', grams: 16, unit: 'g' }
         ],
-        steps: ['Trộn đều thịt với gia vị, để ngăn mát lạnh.', 'Xay nhuyễn lạnh với đá/dầu ăn rồi gói hấp 45 phút.']
+        steps: [
+          'Trộn đều thịt với gia vị, để ngăn mát lạnh.',
+          'Xay nhuyễn lạnh với đá/dầu ăn rồi gói hấp 45 phút.'
+        ]
       },
       {
         id: 'ct2',
@@ -543,9 +540,12 @@
           { name: 'Bột tỏi', grams: 15, unit: 'g' },
           { name: 'Bột quế', grams: 5, unit: 'g' },
           { name: 'Bột mì', grams: 4, unit: 'g' },
-          { name: 'Hạt nêm / Bột gà', grams: 8, unit: 'g' },
+          { name: 'Hạt nêm / Bột gà', grams: 8, unit: 'g' }
         ],
-        steps: ['Cấp đông nhẹ thịt gà, xay nhuyễn với gia vị.', 'Gói chặt và hấp chín.']
+        steps: [
+          'Cấp đông nhẹ thịt gà, xay nhuyễn với gia vị.',
+          'Gói chặt và hấp chín.'
+        ]
       },
       {
         id: 'ct3',
@@ -566,9 +566,12 @@
           { name: 'Bột quế', grams: 2, unit: 'g' },
           { name: 'Hạt nêm / Bột gà', grams: 10, unit: 'g' },
           { name: 'Tinh bột khoai tây', grams: 38, unit: 'g' },
-          { name: 'Bột hành', grams: 2, unit: 'g' },
+          { name: 'Bột hành', grams: 2, unit: 'g' }
         ],
-        steps: ['Ướp lạnh thịt heo và gà.', 'Xay nhuyễn dẻo quánh, gói và hấp cách thủy.']
+        steps: [
+          'Ướp lạnh thịt heo và gà.',
+          'Xay nhuyễn dẻo quánh, gói và hấp cách thủy.'
+        ]
       },
       {
         id: 'ct4',
@@ -586,9 +589,12 @@
           { name: 'Tỏi tươi', grams: 24, unit: 'g' },
           { name: 'Tinh bột bắp', grams: 16, unit: 'g' },
           { name: 'Muối tinh', grams: 6, unit: 'g' },
-          { name: 'Bột ngọt (mì chính)', grams: 2.7, unit: 'g' },
+          { name: 'Bột ngọt (mì chính)', grams: 2.7, unit: 'g' }
         ],
-        steps: ['Xay giò sống lạnh với đá từng chút một.', 'Gói lá chuối hoặc khuôn rồi hấp chín.']
+        steps: [
+          'Xay giò sống lạnh với đá từng chút một.',
+          'Gói lá chuối hoặc khuôn rồi hấp chín.'
+        ]
       },
       {
         id: 'ct5',
@@ -609,9 +615,12 @@
           { name: 'Baking soda', grams: 4, unit: 'g' },
           { name: 'Bột mì', grams: 16, unit: 'g' },
           { name: 'Tiêu đen xay', grams: 5, unit: 'g' },
-          { name: 'Trứng gà', grams: 36, unit: 'g' },
+          { name: 'Trứng gà', grams: 36, unit: 'g' }
         ],
-        steps: ['Thái lát mỏng lườn gà, thái nhỏ đậu Hà Lan và húng quế.', 'Ướp lạnh 15 phút rồi xay nhuyễn với tương cà ri đỏ và đá vụn.']
+        steps: [
+          'Thái lát mỏng lườn gà, thái nhỏ đậu Hà Lan và húng quế.',
+          'Ướp lạnh 15 phút rồi xay nhuyễn với tương cà ri đỏ và đá vụn.'
+        ]
       },
       {
         id: 'm1',
@@ -628,9 +637,12 @@
           { name: 'Đường cát', grams: 30, unit: 'g' },
           { name: 'Hành tím', grams: 20, unit: 'g' },
           { name: 'Tỏi tươi', grams: 15, unit: 'g' },
-          { name: 'Tiêu đen xay', grams: 2, unit: 'g' },
+          { name: 'Tiêu đen xay', grams: 2, unit: 'g' }
         ],
-        steps: ['Thắng đường tạo màu, xào săn thịt ba rọi với hành tỏi.', 'Thêm nước dừa và nước mắm kho 25 phút, cho trứng cút kho thêm 15 phút.']
+        steps: [
+          'Thắng đường tạo màu, xào săn thịt ba rọi với hành tỏi.',
+          'Thêm nước dừa và nước mắm kho 25 phút, cho trứng cút kho thêm 15 phút.'
+        ]
       },
       {
         id: 'm2',
@@ -646,9 +658,12 @@
           { name: 'Tỏi tươi', grams: 15, unit: 'g' },
           { name: 'Dầu ăn', grams: 15, unit: 'g' },
           { name: 'Bột tỏi', grams: 3, unit: 'g' },
-          { name: 'Tiêu đen xay', grams: 2, unit: 'g' },
+          { name: 'Tiêu đen xay', grams: 2, unit: 'g' }
         ],
-        steps: ['Ướp gà rồi nướng 180°C khoảng 20 phút.', 'Áo sốt mật ong tỏi nước tương nóng.']
+        steps: [
+          'Ướp gà rồi nướng 180°C khoảng 20 phút.',
+          'Áo sốt mật ong tỏi nước tương nóng.'
+        ]
       },
       {
         id: 'm3',
@@ -663,9 +678,12 @@
           { name: 'Mắm tôm', grams: 30, unit: 'g' },
           { name: 'Đường cát', grams: 15, unit: 'g' },
           { name: 'Chanh tươi', grams: 15, unit: 'g' },
-          { name: 'Ớt tươi', grams: 5, unit: 'g' },
+          { name: 'Ớt tươi', grams: 5, unit: 'g' }
         ],
-        steps: ['Cắt miếng đậu hũ, chiên vàng giòn.', 'Pha mắm tôm với đường, chanh, ớt.']
+        steps: [
+          'Cắt miếng đậu hũ, chiên vàng giòn.',
+          'Pha mắm tôm với đường, chanh, ớt.'
+        ]
       },
       {
         id: 'm4',
@@ -681,9 +699,12 @@
           { name: 'Nước mắm ngon', grams: 30, unit: 'g' },
           { name: 'Tương cà', grams: 25, unit: 'g' },
           { name: 'Hành tím', grams: 15, unit: 'g' },
-          { name: 'Tỏi tươi', grams: 10, unit: 'g' },
+          { name: 'Tỏi tươi', grams: 10, unit: 'g' }
         ],
-        steps: ['Chần sơ sườn, rán vàng.', 'Rim với sốt đường, giấm, nước mắm, tương cà tới khi sệt.']
+        steps: [
+          'Chần sơ sườn, rán vàng.',
+          'Rim với sốt đường, giấm, nước mắm, tương cà tới khi sệt.'
+        ]
       },
       {
         id: 'm5',
@@ -701,9 +722,12 @@
           { name: 'Me vắt', grams: 30, unit: 'g' },
           { name: 'Nước mắm ngon', grams: 30, unit: 'g' },
           { name: 'Đường cát', grams: 25, unit: 'g' },
-          { name: 'Ngò gai & rau om', grams: 20, unit: 'g' },
+          { name: 'Ngò gai & rau om', grams: 20, unit: 'g' }
         ],
-        steps: ['Nấu nước me với dứa, cho cá lóc chín.', 'Thêm cà chua, đậu bắp, nêm nếm, tắt bếp thả giá và rau thơm.']
+        steps: [
+          'Nấu nước me với dứa, cho cá lóc chín.',
+          'Thêm cà chua, đậu bắp, nêm nếm, tắt bếp thả giá và rau thơm.'
+        ]
       },
       {
         id: 'm6',
@@ -718,9 +742,12 @@
           { name: 'Hành tím', grams: 10, unit: 'g' },
           { name: 'Hành lá', grams: 15, unit: 'g' },
           { name: 'Hạt nêm / Bột gà', grams: 10, unit: 'g' },
-          { name: 'Dầu ăn', grams: 10, unit: 'g' },
+          { name: 'Dầu ăn', grams: 10, unit: 'g' }
         ],
-        steps: ['Xào săn thịt bằm với hành tím.', 'Thêm nước và bí đỏ nấu mềm, nêm vừa ăn.']
+        steps: [
+          'Xào săn thịt bằm với hành tím.',
+          'Thêm nước và bí đỏ nấu mềm, nêm vừa ăn.'
+        ]
       },
       {
         id: 'm7',
@@ -734,9 +761,11 @@
           { name: 'Tỏi tươi', grams: 25, unit: 'g' },
           { name: 'Dầu ăn', grams: 25, unit: 'g' },
           { name: 'Dầu hào', grams: 15, unit: 'g' },
-          { name: 'Hạt nêm / Bột gà', grams: 5, unit: 'g' },
+          { name: 'Hạt nêm / Bột gà', grams: 5, unit: 'g' }
         ],
-        steps: ['Chần sơ rau, xào lửa lớn với tỏi và dầu hào.']
+        steps: [
+          'Chần sơ rau, xào lửa lớn với tỏi và dầu hào.'
+        ]
       },
       {
         id: 'm8',
@@ -752,9 +781,11 @@
           { name: 'Dầu hào', grams: 20, unit: 'g' },
           { name: 'Nước tương (xì dầu)', grams: 15, unit: 'g' },
           { name: 'Tỏi tươi', grams: 15, unit: 'g' },
-          { name: 'Dầu ăn', grams: 20, unit: 'g' },
+          { name: 'Dầu ăn', grams: 20, unit: 'g' }
         ],
-        steps: ['Xào nhanh bò lửa lớn, xào cải rồi đảo chung với mì đã trụng.']
+        steps: [
+          'Xào nhanh bò lửa lớn, xào cải rồi đảo chung với mì đã trụng.'
+        ]
       },
       {
         id: 'm9',
@@ -769,13 +800,16 @@
           { name: 'Đường phèn', grams: 150, unit: 'g' },
           { name: 'Bột năng', grams: 25, unit: 'g' },
           { name: 'Lá dứa tươi', grams: 20, unit: 'g' },
-          { name: 'Muối tinh', grams: 2, unit: 'g' },
+          { name: 'Muối tinh', grams: 2, unit: 'g' }
         ],
-        steps: ['Nấu mềm đậu xanh với lá dứa, thêm đường phèn và bột năng sánh nhẹ.', 'Trộn nha đam đã sơ chế.']
+        steps: [
+          'Nấu mềm đậu xanh với lá dứa, thêm đường phèn và bột năng sánh nhẹ.',
+          'Trộn nha đam đã sơ chế.'
+        ]
       },
       {
         id: 'm10',
-        name: 'Nước mắm chua ngọt pha sẵn',
+        name: 'Nước mắm chua ngọt',
         category: 'Nước chấm',
         prepTime: 10,
         desc: 'Tỷ lệ vàng chấm gỏi cuốn, bún, cơm tấm (mốc 100g đường).',
@@ -785,9 +819,12 @@
           { name: 'Nước mắm ngon', grams: 100, unit: 'g' },
           { name: 'Chanh tươi', grams: 50, unit: 'g' },
           { name: 'Tỏi tươi', grams: 20, unit: 'g' },
-          { name: 'Ớt tươi', grams: 10, unit: 'g' },
+          { name: 'Ớt tươi', grams: 10, unit: 'g' }
         ],
-        steps: ['Hòa tan đường với nước ấm, thêm nước mắm và chanh.', 'Thả tỏi ớt băm sau cùng.']
+        steps: [
+          'Hòa tan đường với nước ấm, thêm nước mắm và chanh.',
+          'Thả tỏi ớt băm sau cùng.'
+        ]
       }
     ];
 
@@ -795,113 +832,61 @@
     let state = {
       ingredients: [],
       recipes: [],
-      shoppingChecked: {}
-      ingredients: [], // { id, name, group, unit, inStock, note }
-      recipes: [], // { id, name, category, prepTime, desc, baseMeat, ingredients, steps }
-      mealPlan: [], // { recipeId, targetGrams }
+      mealPlan: {},
       shoppingChecked: {}
     };
 
     let activeTab = 'pantry';
     let filterGroup = 'all';
-    let filterStatus = 'all';
+    let filterStock = 'all';
     let filterRecipeCat = 'all';
     let filterRecipeTime = 'all';
-    let activeRecipeId = 'ct1';
-    let targetMeatGrams = 1000;
     let expandedRecipeIds = new Set();
-    let recipeScales = {}; // { [recipeId]: number }
-    let showAllOutStock = false;
+    let recipeScales = {};
+
+    // ==================== HELPERS ====================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function formatNum(num) {
+      const n = Number(num) || 0;
+      return Number.isInteger(n) ? String(n) : n.toFixed(1).replace(/\.0$/, '');
+    }
+
+    function normalizeNameKey(name) {
+      return String(name || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function normalizeRecipe(r) {
       return {
-        ...r,
+        id: r.id || ('ct_' + Date.now()),
+        name: r.name || 'Món ăn',
         category: r.category || 'Chả/Giò',
-        prepTime: typeof r.prepTime === 'number' ? r.prepTime : 30,
+        prepTime: typeof r.prepTime === 'number' && r.prepTime > 0 ? r.prepTime : 30,
+        desc: r.desc || '',
         baseMeat: typeof r.baseMeat === 'number' && r.baseMeat > 0 ? r.baseMeat : 1000,
-        ingredients: (r.ingredients || []).map(i => ({
-          name: i.name,
-          grams: Number(i.grams ?? i.amount ?? 0),
+        ingredients: Array.isArray(r.ingredients) ? r.ingredients.map(i => ({
+          name: i.name || '',
+          grams: Number(i.grams !== undefined ? i.grams : (i.amount || 0)),
           unit: i.unit || 'g'
-        })),
+        })) : [],
         steps: Array.isArray(r.steps) ? r.steps : []
       };
     }
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          state.ingredients = Array.isArray(parsed.ingredients) ? parsed.ingredients : JSON.parse(JSON.stringify(DEFAULT_INGREDIENTS));
-          state.recipes = Array.isArray(parsed.recipes) ? parsed.recipes.map(normalizeRecipe) : JSON.parse(JSON.stringify(DEFAULT_RECIPES));
-          state.shoppingChecked = parsed.shoppingChecked || {};
-          state.ingredients = Array.isArray(parsed.ingredients)
-            ? parsed.ingredients.map(i => ({
-                id: i.id,
-                name: i.name,
-                group: i.group || GROUPS[0],
-                unit: i.unit || 'g',
-                inStock: typeof i.inStock === 'boolean' ? i.inStock : (i.status === 'Còn'),
-                note: i.note || ''
-              }))
-            : buildDefaultIngredientsOut();
-          state.recipes = Array.isArray(parsed.recipes)
-            ? parsed.recipes.map(normalizeRecipe)
-            : JSON.parse(JSON.stringify(DEFAULT_RECIPES));
-          state.mealPlan = Array.isArray(parsed.mealPlan) ? parsed.mealPlan : [];
-          state.shoppingChecked = parsed.shoppingChecked || {};
-        } else {
-          state.ingredients = JSON.parse(JSON.stringify(DEFAULT_INGREDIENTS));
-          state.recipes = JSON.parse(JSON.stringify(DEFAULT_RECIPES));
-          state.shoppingChecked = {};
-          state.ingredients = buildDefaultIngredientsOut();
-          state.recipes = JSON.parse(JSON.stringify(DEFAULT_RECIPES));
-          state.mealPlan = [];
-          state.shoppingChecked = {};
-        }
-      } catch (e) {
-        state.ingredients = JSON.parse(JSON.stringify(DEFAULT_INGREDIENTS));
-        state.recipes = JSON.parse(JSON.stringify(DEFAULT_RECIPES));
-        state.ingredients = buildDefaultIngredientsOut();
-        state.recipes = JSON.parse(JSON.stringify(DEFAULT_RECIPES));
-        state.mealPlan = [];
-      }
-      if (state.recipes.length > 0 && !state.recipes.some(r => r.id === activeRecipeId)) {
-        activeRecipeId = state.recipes[0].id;
-      }
-      const activeRec = state.recipes.find(r => r.id === activeRecipeId);
-      if (activeRec) targetMeatGrams = activeRec.baseMeat || 1000;
-      state.recipes.forEach(r => {
-        if (typeof recipeScales[r.id] !== 'number') {
-          recipeScales[r.id] = r.baseMeat || 1000;
-        }
-      });
-    }
-          } else {
-            state.recipes = JSON.parse(JSON.stringify(DEFAULT_RECIPES));
-          }
-          state.ingredients = JSON.parse(JSON.stringify(DEFAULT_INGREDIENTS));
-          state.mealPlan = {};
-          state.shoppingChecked = {};
-          saveState();
-        }
-      } catch (e) {
-        state.ingredients = JSON.parse(JSON.stringify(DEFAULT_INGREDIENTS));
-        state.recipes = JSON.parse(JSON.stringify(DEFAULT_RECIPES));
-        state.mealPlan = {};
-        state.shoppingChecked = {};
-      }
-      if (state.recipes.length > 0 && !state.recipes.some(r => r.id === activeRecipeId)) {
-        activeRecipeId = state.recipes[0].id;
-      }
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        showToast('Không thể lưu dữ liệu vào trình duyệt');
-      }
-      updateBadges();
+    function buildDefaultIngredients() {
+      return DEFAULT_INGREDIENTS.map(i => ({ ...i, inStock: false, qtyNote: '' }));
     }
 
     function showToast(msg) {
@@ -914,28 +899,60 @@
       }, 2200);
     }
 
-    // ==================== ĐIỀU HƯỚNG TAB ====================
-    function switchTab(tab) {
-      activeTab = tab;
-      ['pantry', 'recipes', 'shopping'].forEach(t => {
-        const sec = document.getElementById(`tab-${t}`);
-        const dBtn = document.getElementById(`desk-tab-${t}`);
-        const mBtn = document.getElementById(`mob-tab-${t}`);
-        if (t === tab) {
-          sec.classList.remove('hidden');
-          dBtn.className = 'px-4 py-1.5 rounded-lg text-sm font-semibold transition-all bg-sage-600 text-white shadow-sm flex items-center gap-1.5';
-          mBtn.className = 'flex flex-col items-center justify-center gap-1 text-xs font-bold transition text-sage-700';
+    // ==================== STORAGE ====================
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.ingredients = Array.isArray(parsed.ingredients)
+            ? parsed.ingredients.map(i => ({
+                id: i.id || ('i_' + Math.random().toString(36).slice(2, 8)),
+                name: i.name || '',
+                group: i.group || GROUPS[0],
+                unit: i.unit || 'g',
+                inStock: Boolean(i.inStock),
+                qtyNote: i.qtyNote || ''
+              }))
+            : buildDefaultIngredients();
+          state.recipes = Array.isArray(parsed.recipes)
+            ? parsed.recipes.map(normalizeRecipe)
+            : JSON.parse(JSON.stringify(DEFAULT_RECIPES));
+          state.mealPlan = (parsed.mealPlan && typeof parsed.mealPlan === 'object' && !Array.isArray(parsed.mealPlan))
+            ? parsed.mealPlan
+            : {};
+          state.shoppingChecked = (parsed.shoppingChecked && typeof parsed.shoppingChecked === 'object')
+            ? parsed.shoppingChecked
+            : {};
         } else {
-          sec.classList.add('hidden');
-          dBtn.className = 'px-4 py-1.5 rounded-lg text-sm font-semibold transition-all text-sage-700 hover:bg-sage-100 flex items-center gap-1.5';
-          mBtn.className = 'flex flex-col items-center justify-center gap-1 text-xs font-medium transition text-sage-400';
+          state.ingredients = buildDefaultIngredients();
+          state.recipes = JSON.parse(JSON.stringify(DEFAULT_RECIPES));
+          state.mealPlan = {};
+          state.shoppingChecked = {};
+        }
+      } catch (err) {
+        state.ingredients = buildDefaultIngredients();
+        state.recipes = JSON.parse(JSON.stringify(DEFAULT_RECIPES));
+        state.mealPlan = {};
+        state.shoppingChecked = {};
+      }
+      state.recipes.forEach(r => {
+        if (recipeScales[r.id] === undefined) {
+          recipeScales[r.id] = state.mealPlan[r.id] !== undefined ? state.mealPlan[r.id] : (r.baseMeat || 1000);
         }
       });
-      if (tab === 'pantry') renderPantry();
-      if (tab === 'recipes') renderRecipes();
-      if (tab === 'shopping') renderShopping();
     }
 
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        showToast('Không thể lưu dữ liệu vào trình duyệt');
+      }
+      updateBadges();
+    }
+
+    // ==================== COMPUTED SHOPPING ====================
     function computeShoppingPlan() {
       const planEntries = Object.entries(state.mealPlan)
         .map(([id, grams]) => {
@@ -952,17 +969,15 @@
       });
 
       const aggregated = new Map();
-      planEntries.forEach(({ rec, targetGrams, ratio }) => {
-        (rec.ingredients || []).forEach(ing => {
+      planEntries.forEach(({ rec, ratio }) => {
+        rec.ingredients.forEach(ing => {
           const key = normalizeNameKey(ing.name);
           const unit = (ing.unit || 'g').trim();
           const scaled = Math.round((Number(ing.grams) || 0) * ratio * 10) / 10;
           const stockItem = stockMap.get(key);
           const inStock = stockItem ? Boolean(stockItem.inStock) : false;
-          const group = stockItem ? stockItem.group : 'Khác';
-          const stockId = stockItem ? stockItem.id : null;
 
-          const aggKey = `${key}__${unit.toLowerCase()}`;
+          const aggKey = key + '__' + unit.toLowerCase();
           if (!aggregated.has(aggKey)) {
             aggregated.set(aggKey, {
               aggKey,
@@ -970,200 +985,319 @@
               unit,
               totalAmount: 0,
               inStock,
-              group,
-              stockId,
+              stockId: stockItem ? stockItem.id : null,
               recipes: []
             });
           }
           const entry = aggregated.get(aggKey);
           entry.totalAmount = Math.round((entry.totalAmount + scaled) * 10) / 10;
-          entry.recipes.push(`${rec.name.split(' - ')[0]} (${formatNum(scaled)}${unit})`);
+          entry.recipes.push(rec.name.split(' - ')[0] + ' (' + formatNum(scaled) + unit + ')');
         });
       });
 
       const allAgg = Array.from(aggregated.values());
-      const needBuy = allAgg.filter(x => !x.inStock);
-      const haveInStock = allAgg.filter(x => x.inStock);
-      return { planEntries, needBuy, haveInStock };
+      return {
+        planEntries,
+        needBuy: allAgg.filter(x => !x.inStock),
+        haveInStock: allAgg.filter(x => x.inStock)
+      };
     }
 
     function updateBadges() {
-      const needBuyCount = state.ingredients.filter(i => i.status === 'Hết - Cần mua').length;
-      const smartIds = getSmartShoppingIds();
-      const needBuyCount = smartIds.length;
-      const dBadge = document.getElementById('desk-badge');
-      const mBadge = document.getElementById('mob-badge');
-      if (needBuyCount > 0) {
-        dBadge.textContent = needBuyCount;
-        mBadge.textContent = needBuyCount;
-        dBadge.classList.remove('hidden');
-        mBadge.classList.remove('hidden');
-      } else {
-        dBadge.classList.add('hidden');
-        mBadge.classList.add('hidden');
-      }
+      const inStockCount = state.ingredients.filter(i => i.inStock).length;
+      const planCount = Object.keys(state.mealPlan).filter(id => state.recipes.some(r => r.id === id)).length;
+      const { needBuy } = computeShoppingPlan();
+      const needCount = needBuy.length;
+
+      document.getElementById('desk-pantry-badge').textContent = inStockCount;
+      const mpB = document.getElementById('mob-pantry-badge');
+      mpB.textContent = inStockCount;
+      mpB.classList.toggle('hidden', inStockCount === 0);
+
+      ['desk-plan-badge', 'mob-plan-badge'].forEach(id => {
+        const el = document.getElementById(id);
+        el.textContent = planCount;
+        el.classList.toggle('hidden', planCount === 0);
+      });
+
+      ['desk-shop-badge', 'mob-shop-badge'].forEach(id => {
+        const el = document.getElementById(id);
+        el.textContent = needCount;
+        el.classList.toggle('hidden', needCount === 0);
+      });
     }
-<!-- ... existing ... -->
-    function renderRecipes() {
-      renderRecipeCategoryFilters();
-      const search = (document.getElementById('recipe-search')?.value || '').trim().toLowerCase();
 
-      // Update time filter pills
-      const timePills = [
-        { id: 'rt-all', val: 'all', label: 'Tất cả' },
-        { id: 'rt-short', val: 'short', label: '≤ 20 phút' },
-        { id: 'rt-medium', val: 'medium', label: '21–45 phút' },
-        { id: 'rt-long', val: 'long', label: '> 45 phút' },
+    // ==================== NAVIGATION ====================
+    function switchTab(tab) {
+      activeTab = tab;
+      ['pantry', 'recipes', 'shopping'].forEach(t => {
+        const sec = document.getElementById('tab-' + t);
+        const dBtn = document.getElementById('desk-tab-' + t);
+        const mBtn = document.getElementById('mob-tab-' + t);
+        if (t === tab) {
+          sec.classList.remove('hidden');
+          dBtn.className = 'px-4 py-1.5 rounded-lg text-sm font-semibold transition-all bg-sage-600 text-white shadow-sm flex items-center gap-1.5';
+          mBtn.className = 'flex flex-col items-center justify-center gap-1 text-xs font-bold transition text-sage-700';
+        } else {
+          sec.classList.add('hidden');
+          dBtn.className = 'px-4 py-1.5 rounded-lg text-sm font-semibold transition-all text-sage-700 hover:bg-sage-100 flex items-center gap-1.5';
+          mBtn.className = 'flex flex-col items-center justify-center gap-1 text-xs font-medium transition text-sage-400';
+        }
+      });
+      if (tab === 'pantry') renderPantry();
+      if (tab === 'recipes') renderRecipes();
+      if (tab === 'shopping') renderShopping();
+    }
+
+    // ==================== TAB 1: KHO NGUYÊN LIỆU ====================
+    function setStockFilter(val) {
+      filterStock = val;
+      renderPantry();
+    }
+
+    function setGroupFilter(g) {
+      filterGroup = g;
+      renderCategoryFilters();
+      renderPantry();
+    }
+
+    function setAllStock(inStock) {
+      state.ingredients.forEach(i => { i.inStock = inStock; });
+      saveState();
+      renderPantry();
+      showToast(inStock ? 'Đã đánh dấu tất cả = Còn' : 'Đã đặt lại tất cả = Hết');
+    }
+
+    function toggleIngredientStock(id) {
+      const item = state.ingredients.find(i => i.id === id);
+      if (!item) return;
+      item.inStock = !item.inStock;
+      saveState();
+      renderPantry();
+    }
+
+    function updateIngredientNote(id, val) {
+      const item = state.ingredients.find(i => i.id === id);
+      if (!item) return;
+      item.qtyNote = val;
+      saveState();
+    }
+
+    function deleteIngredient(id) {
+      const item = state.ingredients.find(i => i.id === id);
+      if (!item) return;
+      state.ingredients = state.ingredients.filter(i => i.id !== id);
+      saveState();
+      renderPantry();
+      showToast('Đã xóa "' + item.name + '"');
+    }
+
+    function renderCategoryFilters() {
+      const container = document.getElementById('category-filters');
+      let html = '<button type="button" onclick="setGroupFilter(\'all\')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ' + (filterGroup === 'all' ? 'bg-sage-600 text-white border-sage-600' : 'bg-white text-sage-700 border-sage-200 hover:bg-sage-50') + '">Tất cả nhóm</button>';
+      GROUPS.forEach(g => {
+        const short = g.replace(/^\d+\.\s*/, '');
+        const active = filterGroup === g;
+        html += '<button type="button" onclick="setGroupFilter(\'' + g.replace(/'/g, "\\'") + '\')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ' + (active ? 'bg-sage-600 text-white border-sage-600' : 'bg-white text-sage-700 border-sage-200 hover:bg-sage-50') + '">' + escapeHtml(short) + '</button>';
+      });
+      container.innerHTML = html;
+    }
+
+    function renderPantry() {
+      const total = state.ingredients.length;
+      const inCount = state.ingredients.filter(i => i.inStock).length;
+      const outCount = total - inCount;
+
+      const pills = [
+        { id: 'sf-all', val: 'all', text: 'Tất cả (' + total + ')', activeCls: 'bg-sage-700 text-white border-sage-700' },
+        { id: 'sf-in', val: 'in', text: 'Còn (' + inCount + ')', activeCls: 'bg-emerald-600 text-white border-emerald-600' },
+        { id: 'sf-out', val: 'out', text: 'Hết (' + outCount + ')', activeCls: 'bg-red-600 text-white border-red-600' }
       ];
-      timePills.forEach(p => {
+      pills.forEach(p => {
         const el = document.getElementById(p.id);
-        if (!el) return;
-        el.textContent = p.label;
-        el.className = `px-3 py-1 rounded-full text-xs font-semibold border transition ${filterRecipeTime === p.val ? 'bg-sage-700 text-white border-sage-700' : 'bg-white text-sage-700 border-sage-200 hover:bg-sage-50'}`;
+        el.textContent = p.text;
+        el.className = 'px-3 py-1.5 rounded-full text-xs font-semibold border transition ' + (filterStock === p.val ? p.activeCls : 'bg-white text-sage-700 border-sage-200 hover:bg-sage-50');
       });
 
-      const filteredRecipes = state.recipes.filter(r => {
-        const matchCat = filterRecipeCat === 'all' || (r.category || 'Chả/Giò') === filterRecipeCat;
-        const pt = r.prepTime || 30;
-        const matchTime = filterRecipeTime === 'all'
-          || (filterRecipeTime === 'short' && pt <= 20)
-          || (filterRecipeTime === 'medium' && pt >= 21 && pt <= 45)
-          || (filterRecipeTime === 'long' && pt > 45);
-        const matchSearch = !search
-          || r.name.toLowerCase().includes(search)
-          || (r.desc || '').toLowerCase().includes(search)
-          || (r.ingredients || []).some(i => i.name.toLowerCase().includes(search));
-        return matchCat && matchTime && matchSearch;
+      const search = (document.getElementById('pantry-search').value || '').trim().toLowerCase();
+      const filtered = state.ingredients.filter(i => {
+        const matchGroup = filterGroup === 'all' || i.group === filterGroup;
+        const matchStock = filterStock === 'all' || (filterStock === 'in' && i.inStock) || (filterStock === 'out' && !i.inStock);
+        const matchSearch = !search || i.name.toLowerCase().includes(search);
+        return matchGroup && matchStock && matchSearch;
       });
 
-      const countLabel = document.getElementById('recipe-count-label');
-      if (countLabel) {
-        countLabel.textContent = `Hiển thị ${filteredRecipes.length} / ${state.recipes.length} công thức (chạm vào món để sổ chi tiết)`;
-      }
-
-      const collapseBtn = document.getElementById('collapse-all-btn');
-      if (collapseBtn) {
-        collapseBtn.classList.toggle('hidden', expandedRecipeIds.size === 0);
-      }
-
-      renderMealPlanPanel();
-
-      const listEl = document.getElementById('recipe-list');
-      if (filteredRecipes.length === 0) {
-        listEl.innerHTML = `<div class="bg-white rounded-2xl border border-sage-200 p-8 text-center text-sm text-sage-500">Không tìm thấy công thức phù hợp với bộ lọc hiện tại.</div>`;
+      const listEl = document.getElementById('pantry-list');
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="bg-white rounded-2xl border border-sage-200 p-8 text-center text-sm text-sage-500">Không tìm thấy nguyên liệu phù hợp.</div>';
         return;
       }
 
-      listEl.innerHTML = filteredRecipes.map(rec => {
-        const isExpanded = expandedRecipeIds.has(rec.id);
-        const inPlan = isRecipeInMealPlan(rec.id);
-        const base = rec.baseMeat || 1000;
-        const currentGrams = getRecipeScaleGrams(rec);
-        const ratio = currentGrams / base;
+      const grouped = new Map();
+      filtered.forEach(i => {
+        if (!grouped.has(i.group)) grouped.set(i.group, []);
+        grouped.get(i.group).push(i);
+      });
 
-        let detailHtml = '';
-        if (isExpanded) {
-          let totalScaled = 0;
-          const rowsHtml = rec.ingredients.map(ing => {
-            const scaled = Math.round(ing.grams * ratio * 10) / 10;
-            const unit = ing.unit || 'g';
-            if (unit.toLowerCase() === 'g') totalScaled += scaled;
-            const matchedStock = findStockForIngredientName(ing.name);
-            const stockTag = matchedStock
-              ? (matchedStock.inStock
-                  ? `<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Còn</span>`
-                  : `<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-red-50 text-red-700 border border-red-200">Hết</span>`)
-              : '';
-            return `
-              <tr class="border-t border-sage-100 hover:bg-sage-50/50">
-                <td class="py-2 px-4 text-sm text-sage-900 font-medium">${escapeHtml(ing.name)}${stockTag}</td>
-                <td class="py-2 px-3 text-xs sm:text-sm text-sage-500 text-right">${formatNum(ing.grams)} ${escapeHtml(unit)}</td>
-                <td class="py-2 px-4 text-sm font-bold text-sage-700 text-right bg-sage-50/60">${formatNum(scaled)} ${escapeHtml(unit)}</td>
-              </tr>
-            `;
-          }).join('');
+      let html = '';
+      GROUPS.forEach(g => {
+        if (!grouped.has(g)) return;
+        const items = grouped.get(g);
+        const gIn = items.filter(x => x.inStock).length;
+        html += '<div class="bg-white rounded-2xl border border-sage-200 shadow-sm overflow-hidden">';
+        html += '<div class="px-4 py-2.5 bg-sage-50 border-b border-sage-200 flex items-center justify-between">';
+        html += '<h3 class="text-xs sm:text-sm font-bold text-sage-900">' + escapeHtml(g) + '</h3>';
+        html += '<span class="text-[11px] font-semibold text-sage-600">Còn ' + gIn + '/' + items.length + '</span>';
+        html += '</div><div>';
 
-          const totalBaseGrams = rec.ingredients.reduce((a, b) => a + ((b.unit || 'g').toLowerCase() === 'g' ? b.grams : 0), 0);
-          const quickMults = [
-            { label: '0.5×', val: Math.round(base * 0.5) },
-            { label: '1×', val: base },
-            { label: '1.5×', val: Math.round(base * 1.5) },
-            { label: '2×', val: base * 2 },
-          ];
-          const stepsHtml = (rec.steps && rec.steps.length > 0) ? `
-            <div class="p-4 bg-sage-50/70 border-t border-sage-200">
-              <h4 class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-2">Cách làm / Ghi chú</h4>
-              <ul class="space-y-1.5 text-sm text-sage-800 leading-relaxed">
-                ${rec.steps.map(s => `<li class="flex gap-2"><span>•</span><span>${escapeHtml(s)}</span></li>`).join('')}
-              </ul>
-            </div>
-          ` : '';
+        items.forEach(item => {
+          const btnCls = item.inStock
+            ? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600'
+            : 'bg-red-50 hover:bg-red-100 text-red-700 border-red-200';
+          html += '<div class="px-4 py-2.5 border-t border-sage-100 flex items-center justify-between gap-2">';
+          html += '<div class="min-w-0 flex-1">';
+          html += '<div class="flex items-center gap-2 flex-wrap">';
+          html += '<span class="text-sm font-medium ' + (item.inStock ? 'text-sage-900' : 'text-sage-600') + '">' + escapeHtml(item.name) + '</span>';
+          html += '<span class="text-[11px] text-sage-400">(' + escapeHtml(item.unit) + ')</span>';
+          html += '</div>';
+          html += '<input type="text" value="' + escapeHtml(item.qtyNote || '') + '" onchange="updateIngredientNote(\'' + item.id + '\', this.value)" placeholder="Ghi chú số lượng (tùy chọn)..." class="mt-1 w-full max-w-[200px] text-[11px] px-2 py-0.5 rounded-lg border border-transparent hover:border-sage-200 focus:border-sage-400 bg-transparent focus:bg-white focus:outline-none text-sage-600">';
+          html += '</div>';
+          html += '<div class="flex items-center gap-1.5 shrink-0">';
+          html += '<button type="button" onclick="toggleIngredientStock(\'' + item.id + '\')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition min-w-[60px] ' + btnCls + '">' + (item.inStock ? 'Còn' : 'Hết') + '</button>';
+          html += '<button type="button" onclick="deleteIngredient(\'' + item.id + '\')" title="Xóa" class="p-1.5 rounded-lg text-sage-300 hover:text-red-600 hover:bg-red-50 transition">✕</button>';
+          html += '</div></div>';
+        });
 
-          detailHtml = `
-            <div class="border-t border-sage-200 bg-white">
-              <div class="px-4 py-3 bg-sage-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-sage-200">
-                <div>
-                  <p class="text-xs text-sage-600 mb-1.5">${escapeHtml(rec.desc || '')}</p>
-                  <div class="flex flex-wrap items-center gap-2">
-                    <label class="text-xs font-bold text-sage-800">Mốc chuẩn (g):</label>
-                    <input type="number" min="10" step="50" value="${currentGrams}" oninput="updateRecipeScale('${rec.id}', this.value)" class="w-28 px-2.5 py-1.5 rounded-xl bg-white border border-sage-300 text-sm font-bold text-sage-900 focus:outline-none focus:ring-2 focus:ring-sage-500">
-                    <span class="text-xs text-sage-600 font-medium">×${(Math.round(ratio * 100) / 100)}</span>
-                  </div>
-                </div>
-                <div class="flex flex-wrap items-center gap-1.5">
-                  ${quickMults.map(m => `
-                    <button onclick="updateRecipeScale('${rec.id}', ${m.val})" class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${Number(currentGrams) === m.val ? 'bg-sage-600 text-white border-sage-600' : 'bg-white text-sage-700 border-sage-200 hover:bg-sage-100'}">${m.label}</button>
-                  `).join('')}
-                  <button onclick="openRecipeModal('${rec.id}')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-sage-100 text-sage-700 border border-sage-200 text-xs font-semibold transition">Sửa</button>
-                  <button onclick="deleteRecipe('${rec.id}')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-red-50 text-red-600 border border-sage-200 text-xs font-semibold transition">Xóa</button>
-                </div>
-              </div>
-              <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                  <thead>
-                    <tr class="bg-white text-[11px] uppercase tracking-wider text-sage-500 border-b border-sage-200">
-                      <th class="py-2 px-4 font-semibold">Nguyên liệu</th>
-                      <th class="py-2 px-3 font-semibold text-right">Chuẩn (${base}g)</th>
-                      <th class="py-2 px-4 font-semibold text-right text-sage-700 bg-sage-50/60">Cần dùng (${currentGrams}g)</th>
-                    </tr>
-                  </thead>
-                  <tbody>${rowsHtml}</tbody>
-                  <tfoot>
-                    <tr class="border-t-2 border-sage-200 bg-sage-50 font-bold text-sm">
-                      <td class="py-2.5 px-4 text-sage-900">Tổng khối lượng (g)</td>
-                      <td class="py-2.5 px-3 text-right text-sage-600">${formatNum(totalBaseGrams)} g</td>
-                      <td class="py-2.5 px-4 text-right text-sage-900">${formatNum(Math.round(totalScaled * 10) / 10)} g</td>
-                    </tr>
-                  </tfoot>
-                </table>
-              </div>
-              ${stepsHtml}
-            </div>
-          `;
-        }
+        html += '</div></div>';
+      });
+      listEl.innerHTML = html;
+    }
 
-        return `
-          <div class="bg-white rounded-2xl border ${inPlan ? 'border-sage-400 ring-1 ring-sage-200' : 'border-sage-200'} shadow-sm overflow-hidden transition">
-            <div class="px-4 py-3 flex items-center justify-between gap-2">
-              <button onclick="toggleRecipeExpand('${rec.id}')" class="flex-1 min-w-0 text-left flex items-center gap-2.5 group">
-                <span class="text-sage-500 group-hover:text-sage-800 transition-transform duration-200 text-xs shrink-0 ${isExpanded ? 'rotate-90' : ''}">▶</span>
-                <div class="min-w-0">
-                  <div class="font-bold text-sm sm:text-base text-sage-900 truncate">${escapeHtml(rec.name)}</div>
-                  <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sage-100 text-sage-800">${escapeHtml(rec.category || 'Chả/Giò')}</span>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">⏱ ${rec.prepTime || 30} phút</span>
-                    <span class="text-[11px] text-sage-500">${rec.ingredients.length} nguyên liệu</span>
-                  </div>
-                </div>
-              </button>
-              <button onclick="toggleMealPlan('${rec.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition shrink-0 ${inPlan ? 'bg-sage-600 text-white border-sage-600' : 'bg-sage-50 text-sage-700 border-sage-200 hover:bg-sage-100'}">
-                ${inPlan ? '✓ Đã chọn' : '+ Chọn nấu'}
-              </button>
-            </div>
-            ${detailHtml}
-          </div>
-        `;
-      }).join('');
+    function openIngredientModal() {
+      const sel = document.getElementById('ing-group');
+      sel.innerHTML = GROUPS.map(g => '<option value="' + escapeHtml(g) + '">' + escapeHtml(g) + '</option>').join('');
+      document.getElementById('ing-name').value = '';
+      document.getElementById('ing-unit').value = 'g';
+      document.getElementById('ing-stock').value = 'false';
+      const modal = document.getElementById('ingredient-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeIngredientModal() {
+      const modal = document.getElementById('ingredient-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveNewIngredient(e) {
+      e.preventDefault();
+      const name = document.getElementById('ing-name').value.trim();
+      const group = document.getElementById('ing-group').value;
+      const unit = document.getElementById('ing-unit').value.trim() || 'g';
+      const inStock = document.getElementById('ing-stock').value === 'true';
+      if (!name) return;
+      state.ingredients.push({
+        id: 'i_' + Date.now(),
+        name,
+        group,
+        unit,
+        inStock,
+        qtyNote: ''
+      });
+      saveState();
+      closeIngredientModal();
+      renderPantry();
+      showToast('Đã thêm "' + name + '"');
+    }
+
+    // ==================== TAB 2: SỔ CÔNG THỨC & MÓN SẮP LÀM ====================
+    function renderMealPlanPanel() {
+      const panel = document.getElementById('meal-plan-panel');
+      const { planEntries, needBuy } = computeShoppingPlan();
+      const totalMins = planEntries.reduce((s, x) => s + (x.rec.prepTime || 30), 0);
+
+      if (planEntries.length === 0) {
+        panel.innerHTML =
+          '<div>' +
+            '<h3 class="text-sm font-bold text-sage-900">🍽 Món sắp làm (0 món)</h3>' +
+            '<p class="text-xs text-sage-600 mt-0.5">Bấm <strong>+ Chọn nấu</strong> ở các công thức bên dưới để tự động tổng hợp nguyên liệu cần mua.</p>' +
+          '</div>';
+        return;
+      }
+
+      let chips = '';
+      planEntries.forEach(({ rec, targetGrams }) => {
+        const short = rec.name.split(' - ')[0];
+        chips +=
+          '<div class="flex items-center gap-1.5 bg-sage-50 border border-sage-200 rounded-xl px-3 py-1.5 text-xs">' +
+            '<button type="button" onclick="openRecipeAndScroll(\'' + rec.id + '\')" class="font-semibold text-sage-900 hover:underline">' + escapeHtml(short) + '</button>' +
+            '<input type="number" min="10" step="50" value="' + targetGrams + '" onchange="updateRecipeScale(\'' + rec.id + '\', this.value)" class="w-16 px-1.5 py-0.5 rounded border border-sage-300 bg-white font-bold text-sage-800 text-right">' +
+            '<span class="text-sage-500">g</span>' +
+            '<button type="button" onclick="toggleMealPlan(\'' + rec.id + '\')" class="text-sage-400 hover:text-red-600 font-bold ml-0.5">✕</button>' +
+          '</div>';
+      });
+
+      panel.innerHTML =
+        '<div class="flex flex-wrap items-center justify-between gap-2">' +
+          '<div>' +
+            '<h3 class="text-sm font-bold text-sage-900">🍽 Món sắp làm (' + planEntries.length + ' món) · ⏱ ~' + totalMins + ' phút</h3>' +
+            '<p class="text-xs text-sage-600">Cần mua thêm: <span class="font-bold text-red-700">' + needBuy.length + ' nguyên liệu</span> (đã đối chiếu kho)</p>' +
+          '</div>' +
+          '<div class="flex items-center gap-2">' +
+            '<button type="button" onclick="switchTab(\'shopping\')" class="px-3 py-1.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-semibold transition">Xem Đi chợ →</button>' +
+            '<button type="button" onclick="clearMealPlan()" class="px-3 py-1.5 rounded-xl border border-sage-200 text-sage-600 hover:bg-sage-50 text-xs font-medium transition">Xóa hết</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="flex flex-wrap gap-2">' + chips + '</div>';
+    }
+
+    function openRecipeAndScroll(id) {
+      expandedRecipeIds.add(id);
+      renderRecipes();
+      const card = document.getElementById('rec-card-' + id);
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function toggleMealPlan(recipeId) {
+      if (state.mealPlan[recipeId] !== undefined) {
+        delete state.mealPlan[recipeId];
+        showToast('Đã bỏ khỏi Món sắp làm');
+      } else {
+        const rec = state.recipes.find(r => r.id === recipeId);
+        const grams = recipeScales[recipeId] || (rec ? rec.baseMeat : 1000) || 1000;
+        state.mealPlan[recipeId] = grams;
+        showToast('Đã thêm vào Món sắp làm');
+      }
+      saveState();
+      renderRecipes();
+    }
+
+    function clearMealPlan() {
+      state.mealPlan = {};
+      saveState();
+      renderRecipes();
+      showToast('Đã xóa danh sách Món sắp làm');
+    }
+
+    function renderRecipeCategoryFilters() {
+      const container = document.getElementById('recipe-category-filters');
+      let html = '<button type="button" onclick="setRecipeCatFilter(\'all\')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ' + (filterRecipeCat === 'all' ? 'bg-sage-600 text-white border-sage-600' : 'bg-white text-sage-700 border-sage-200 hover:bg-sage-50') + '">Tất cả loại</button>';
+      RECIPE_CATEGORIES.forEach(cat => {
+        const active = filterRecipeCat === cat;
+        html += '<button type="button" onclick="setRecipeCatFilter(\'' + cat.replace(/'/g, "\\'") + '\')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ' + (active ? 'bg-sage-600 text-white border-sage-600' : 'bg-white text-sage-700 border-sage-200 hover:bg-sage-50') + '">' + escapeHtml(cat) + '</button>';
+      });
+      container.innerHTML = html;
+    }
+
+    function setRecipeCatFilter(cat) {
+      filterRecipeCat = cat;
+      renderRecipes();
+    }
+
+    function setRecipeTimeFilter(val) {
+      filterRecipeTime = val;
+      renderRecipes();
     }
 
     function toggleRecipeExpand(id) {
@@ -1181,116 +1315,35 @@
     }
 
     function updateRecipeScale(id, val) {
-      const grams = Math.max(0, Number(val) || 0);
+      const rec = state.recipes.find(r => r.id === id);
+      if (!rec) return;
+      const grams = Math.max(10, Number(val) || rec.baseMeat || 1000);
       recipeScales[id] = grams;
-      const planItem = state.mealPlan.find(p => p.recipeId === id);
-      if (planItem) {
-        planItem.targetGrams = grams;
+      if (state.mealPlan[id] !== undefined) {
+        state.mealPlan[id] = grams;
         saveState();
       }
-      renderRecipes();
-    }
-
-    function setMealPlanGrams(recipeId, grams) {
-      const rec = state.recipes.find(r => r.id === recipeId);
-      if (!rec) return;
-      const val = Math.max(10, Number(grams) || rec.baseMeat || 1000);
-      state.mealPlan[recipeId] = val;
-      saveState();
-      renderRecipes();
-    }
-
-    function clearMealPlan() {
-      state.mealPlan = {};
-      saveState();
-      renderRecipes();
-      showToast('Đã xóa danh sách Món sắp làm');
-    }
-
-    function renderMealPlanPanel() {
-      const panel = document.getElementById('meal-plan-panel');
-      const { planEntries, needBuy } = computeShoppingPlan();
-      const totalMins = planEntries.reduce((sum, x) => sum + (x.rec.prepTime || 30), 0);
-
-      if (planEntries.length === 0) {
-        panel.innerHTML = `
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-bold text-sage-900">🍽 Món sắp làm (0 món)</h3>
-              <p class="text-xs text-sage-600">Bấm <strong>Chọn nấu</strong> trên công thức bên dưới để lập kế hoạch & tính nguyên liệu cần mua.</p>
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      panel.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 class="text-sm font-bold text-sage-900">🍽 Món sắp làm (${planEntries.length} món) · ⏱ ~${totalMins} phút</h3>
-            <p class="text-xs text-sage-600">Cần mua thêm: <span class="font-bold text-red-700">${needBuy.length} nguyên liệu</span> (đã đối chiếu kho)</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button onclick="switchTab('shopping')" class="px-3 py-1.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-semibold transition">
-              Xem danh sách đi chợ →
-            </button>
-            <button onclick="clearMealPlan()" class="px-3 py-1.5 rounded-xl border border-sage-200 text-sage-600 hover:bg-sage-50 text-xs font-medium transition">
-              Xóa hết
-            </button>
-          </div>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          ${planEntries.map(({ rec, targetGrams }) => `
-            <div class="flex items-center gap-2 bg-sage-50 border border-sage-200 rounded-xl px-3 py-1.5 text-xs">
-              <button onclick="selectRecipe('${rec.id}')" class="font-semibold text-sage-900 hover:underline">${escapeHtml(rec.name.split(' - ')[0])}</button>
-              <input type="number" min="10" step="50" value="${targetGrams}" onchange="setMealPlanGrams('${rec.id}', this.value)" class="w-20 px-1.5 py-0.5 rounded border border-sage-300 bg-white font-bold text-sage-800 text-right">
-              <span class="text-sage-500">g</span>
-              <button onclick="toggleMealPlan('${rec.id}')" class="text-sage-400 hover:text-red-600 font-bold ml-0.5">✕</button>
-            </div>
-          `).join('')}
-        </div>
-      `;
-    }
-
-    function renderRecipeCategoryFilters() {
-      const container = document.getElementById('recipe-category-filters');
-      let html = `<button onclick="setRecipeCatFilter('all')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${filterRecipeCat === 'all' ? 'bg-sage-600 text-white border-sage-600' : 'bg-white text-sage-700 border-sage-200 hover:bg-sage-50'}">Tất cả loại</button>`;
-      RECIPE_CATEGORIES.forEach(cat => {
-        const active = filterRecipeCat === cat;
-        html += `<button onclick="setRecipeCatFilter('${cat.replace(/'/g, "\\'")}')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${active ? 'bg-sage-600 text-white border-sage-600' : 'bg-white text-sage-700 border-sage-200 hover:bg-sage-50'}">${cat}</button>`;
-      });
-      container.innerHTML = html;
-    }
-
-    function setRecipeCatFilter(cat) {
-      filterRecipeCat = cat;
-      renderRecipeCategoryFilters();
-      renderRecipes();
-    }
-
-    function setRecipeTimeFilter(timeKey) {
-      filterRecipeTime = timeKey;
       renderRecipes();
     }
 
     function renderRecipes() {
       renderMealPlanPanel();
       renderRecipeCategoryFilters();
-      const search = (document.getElementById('recipe-search')?.value || '').trim().toLowerCase();
 
       const timePills = [
         { id: 'rt-all', val: 'all', label: 'Tất cả' },
         { id: 'rt-short', val: 'short', label: '≤ 20 phút' },
         { id: 'rt-medium', val: 'medium', label: '21–45 phút' },
-        { id: 'rt-long', val: 'long', label: '> 45 phút' },
+        { id: 'rt-long', val: 'long', label: '> 45 phút' }
       ];
       timePills.forEach(p => {
         const el = document.getElementById(p.id);
         el.textContent = p.label;
-        el.className = `px-3 py-1 rounded-full text-xs font-semibold border transition ${filterRecipeTime === p.val ? 'bg-sage-700 text-white border-sage-700' : 'bg-white text-sage-700 border-sage-200 hover:bg-sage-50'}`;
+        el.className = 'px-3 py-1 rounded-full text-xs font-semibold border transition ' + (filterRecipeTime === p.val ? 'bg-sage-700 text-white border-sage-700' : 'bg-white text-sage-700 border-sage-200 hover:bg-sage-50');
       });
 
-      const filteredRecipes = state.recipes.filter(r => {
+      const search = (document.getElementById('recipe-search').value || '').trim().toLowerCase();
+      const filtered = state.recipes.filter(r => {
         const matchCat = filterRecipeCat === 'all' || (r.category || 'Chả/Giò') === filterRecipeCat;
         const pt = r.prepTime || 30;
         const matchTime = filterRecipeTime === 'all'
@@ -1300,153 +1353,140 @@
         const matchSearch = !search
           || r.name.toLowerCase().includes(search)
           || (r.desc || '').toLowerCase().includes(search)
-          || (r.ingredients || []).some(i => i.name.toLowerCase().includes(search));
+          || r.ingredients.some(i => i.name.toLowerCase().includes(search));
         return matchCat && matchTime && matchSearch;
       });
 
-      const selEl = document.getElementById('recipe-selector');
-      if (filteredRecipes.length === 0) {
-        selEl.innerHTML = '';
-        document.getElementById('recipe-detail').innerHTML = `<div class="p-8 text-center text-sm text-sage-500">Không tìm thấy công thức phù hợp.</div>`;
+      document.getElementById('recipe-count-label').textContent = 'Hiển thị ' + filtered.length + ' / ' + state.recipes.length + ' công thức (chạm vào món để sổ chi tiết)';
+      document.getElementById('collapse-all-btn').classList.toggle('hidden', expandedRecipeIds.size === 0);
+
+      const listEl = document.getElementById('recipe-list');
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="bg-white rounded-2xl border border-sage-200 p-8 text-center text-sm text-sage-500">Không tìm thấy công thức phù hợp.</div>';
         return;
       }
-
-      if (!filteredRecipes.some(r => r.id === activeRecipeId)) {
-        activeRecipeId = filteredRecipes[0].id;
-      }
-
-      selEl.innerHTML = filteredRecipes.map(r => {
-        const active = r.id === activeRecipeId;
-        const isPlanned = state.mealPlan[r.id] !== undefined;
-        const shortName = r.name.split(' - ')[0];
-        return `<button onclick="selectRecipe('${r.id}')" class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition flex items-center gap-1.5 ${active ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-white text-sage-700 border-sage-200 hover:bg-sage-50'}">
-          <span>${escapeHtml(shortName)}</span>
-          ${isPlanned ? `<span class="w-2 h-2 rounded-full ${active ? 'bg-amber-300' : 'bg-sage-600'}"></span>` : ''}
-        </button>`;
-      }).join('');
-
-      const rec = filteredRecipes.find(r => r.id === activeRecipeId);
-      const base = rec.baseMeat || 1000;
-      const isPlanned = state.mealPlan[rec.id] !== undefined;
-      const currentGrams = isPlanned ? state.mealPlan[rec.id] : base;
-      const ratio = (Number(currentGrams) || 0) / base;
 
       const stockMap = new Map();
       state.ingredients.forEach(item => stockMap.set(normalizeNameKey(item.name), item));
 
-      let totalScaled = 0;
-      const rowsHtml = rec.ingredients.map(ing => {
-        const scaled = Math.round(ing.grams * ratio * 10) / 10;
-        const unit = ing.unit || 'g';
-        if (unit.toLowerCase() === 'g') totalScaled += scaled;
-        const stockItem = stockMap.get(normalizeNameKey(ing.name));
-        const hasStock = stockItem ? stockItem.inStock : false;
-        return `
-          <tr class="border-t border-sage-100 hover:bg-sage-50/50">
-            <td class="py-2.5 px-4 text-sm text-sage-900 font-medium">
-              <div class="flex items-center gap-2">
-                <span>${escapeHtml(ing.name)}</span>
-                <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold ${hasStock ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}">${hasStock ? 'Còn' : 'Hết'}</span>
-              </div>
-            </td>
-            <td class="py-2.5 px-3 text-xs sm:text-sm text-sage-500 text-right">${formatNum(ing.grams)} ${escapeHtml(unit)}</td>
-            <td class="py-2.5 px-4 text-sm font-bold text-sage-700 text-right bg-sage-50/60">${formatNum(scaled)} ${escapeHtml(unit)}</td>
-          </tr>
-        `;
-      }).join('');
+      let html = '';
+      filtered.forEach(rec => {
+        const isExpanded = expandedRecipeIds.has(rec.id);
+        const inPlan = state.mealPlan[rec.id] !== undefined;
+        const base = rec.baseMeat || 1000;
+        const currentGrams = inPlan ? state.mealPlan[rec.id] : (recipeScales[rec.id] || base);
+        const ratio = currentGrams / base;
 
-      const stepsHtml = (rec.steps && rec.steps.length > 0) ? `
-        <div class="p-4 sm:p-5 bg-sage-50/70 border-t border-sage-200">
-          <h4 class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-2.5">Cách làm</h4>
-          <ul class="space-y-2 text-sm text-sage-800 leading-relaxed">
-            ${rec.steps.map(s => `<li class="flex gap-2"><span>•</span><span>${escapeHtml(s)}</span></li>`).join('')}
-          </ul>
-        </div>
-      ` : '';
+        let detailHtml = '';
+        if (isExpanded) {
+          let totalScaled = 0;
+          let totalBase = 0;
+          let rowsHtml = '';
+          rec.ingredients.forEach(ing => {
+            const unit = ing.unit || 'g';
+            const scaled = Math.round((Number(ing.grams) || 0) * ratio * 10) / 10;
+            if (unit.toLowerCase() === 'g') {
+              totalBase += Number(ing.grams) || 0;
+              totalScaled += scaled;
+            }
+            const stockItem = stockMap.get(normalizeNameKey(ing.name));
+            const tag = stockItem
+              ? (stockItem.inStock
+                  ? '<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Còn</span>'
+                  : '<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-red-50 text-red-700 border border-red-200">Hết</span>')
+              : '';
+            rowsHtml +=
+              '<tr class="border-t border-sage-100 hover:bg-sage-50/50">' +
+                '<td class="py-2 px-4 text-sm text-sage-900 font-medium">' + escapeHtml(ing.name) + tag + '</td>' +
+                '<td class="py-2 px-3 text-xs sm:text-sm text-sage-500 text-right">' + formatNum(ing.grams) + ' ' + escapeHtml(unit) + '</td>' +
+                '<td class="py-2 px-4 text-sm font-bold text-sage-700 text-right bg-sage-50/60">' + formatNum(scaled) + ' ' + escapeHtml(unit) + '</td>' +
+              '</tr>';
+          });
 
-      const quickMults = [
-        { label: '0.5×', val: Math.round(base * 0.5) },
-        { label: '1×', val: base },
-        { label: '1.5×', val: Math.round(base * 1.5) },
-        { label: '2×', val: base * 2 },
-      ];
-      const totalBaseGrams = rec.ingredients.reduce((a, b) => a + ((b.unit || 'g').toLowerCase() === 'g' ? b.grams : 0), 0);
+          const quickMults = [
+            { label: '0.5×', val: Math.round(base * 0.5) },
+            { label: '1×', val: base },
+            { label: '1.5×', val: Math.round(base * 1.5) },
+            { label: '2×', val: base * 2 }
+          ];
+          const multButtons = quickMults.map(m =>
+            '<button type="button" onclick="updateRecipeScale(\'' + rec.id + '\', ' + m.val + ')" class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition ' + (Number(currentGrams) === m.val ? 'bg-sage-600 text-white border-sage-600' : 'bg-white text-sage-700 border-sage-200 hover:bg-sage-100') + '">' + m.label + '</button>'
+          ).join('');
 
-      document.getElementById('recipe-detail').innerHTML = `
-        <div class="p-4 sm:p-5 border-b border-sage-100 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-          <div class="space-y-1.5">
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sage-100 text-sage-800 border border-sage-200">${escapeHtml(rec.category || 'Chả/Giò')}</span>
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">⏱ ${rec.prepTime || 30} phút</span>
-            </div>
-            <h3 class="text-base sm:text-lg font-bold text-sage-900">${escapeHtml(rec.name)}</h3>
-            <p class="text-xs sm:text-sm text-sage-600">${escapeHtml(rec.desc || '')}</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-            <button onclick="toggleMealPlan('${rec.id}', ${currentGrams})" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 ${isPlanned ? 'bg-sage-700 text-white border-sage-700' : 'bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100'}">
-              <input type="checkbox" ${isPlanned ? 'checked' : ''} class="pointer-events-none w-3.5 h-3.5 rounded">
-              <span>Chọn nấu</span>
-            </button>
-            <button onclick="openRecipeModal('${rec.id}')" class="px-3 py-1.5 rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-700 border border-sage-200 text-xs font-semibold transition">Sửa</button>
-            <button onclick="deleteRecipe('${rec.id}')" class="px-3 py-1.5 rounded-xl bg-white hover:bg-red-50 text-red-600 border border-sage-200 text-xs font-semibold transition">Xóa</button>
-          </div>
-        </div>
+          let stepsHtml = '';
+          if (rec.steps && rec.steps.length > 0) {
+            stepsHtml =
+              '<div class="p-4 bg-sage-50/70 border-t border-sage-200">' +
+                '<h4 class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-2">Cách làm</h4>' +
+                '<ul class="space-y-1.5 text-sm text-sage-800 leading-relaxed">' +
+                  rec.steps.map(s => '<li class="flex gap-2"><span>•</span><span>' + escapeHtml(s) + '</span></li>').join('') +
+                '</ul>' +
+              '</div>';
+          }
 
-        <div class="p-4 sm:p-5 bg-sage-50 border-b border-sage-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <label for="meat-input" class="block text-xs font-bold text-sage-800 mb-1">Khối lượng chuẩn món (gram) ${isPlanned ? '<span class="text-emerald-700">(đang áp dụng cho Món sắp làm)</span>' : ''}</label>
-            <div class="flex items-center gap-2">
-              <input type="number" id="meat-input" min="10" step="50" value="${currentGrams}" onchange="applyRecipeScale('${rec.id}', this.value)" class="w-32 px-3 py-2 rounded-xl bg-white border border-sage-300 text-sm font-bold text-sage-900 focus:outline-none focus:ring-2 focus:ring-sage-500">
-              <span class="text-xs text-sage-600 font-medium">gram (×${(Math.round(ratio * 100) / 100)})</span>
-            </div>
-          </div>
-          <div class="flex flex-wrap gap-1.5">
-            ${quickMults.map(m => `
-              <button onclick="applyRecipeScale('${rec.id}', ${m.val})" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${Number(currentGrams) === m.val ? 'bg-sage-600 text-white border-sage-600' : 'bg-white text-sage-700 border-sage-200 hover:bg-sage-100'}">${m.label} (${m.val}g)</button>
-            `).join('')}
-          </div>
-        </div>
+          detailHtml =
+            '<div class="border-t border-sage-200 bg-white">' +
+              '<div class="px-4 py-3 bg-sage-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-sage-200">' +
+                '<div>' +
+                  '<p class="text-xs text-sage-600 mb-1.5">' + escapeHtml(rec.desc || '') + '</p>' +
+                  '<div class="flex flex-wrap items-center gap-2">' +
+                    '<label class="text-xs font-bold text-sage-800">Mốc chuẩn (g):</label>' +
+                    '<input type="number" min="10" step="50" value="' + currentGrams + '" onchange="updateRecipeScale(\'' + rec.id + '\', this.value)" class="w-24 px-2.5 py-1.5 rounded-xl bg-white border border-sage-300 text-sm font-bold text-sage-900 focus:outline-none focus:ring-2 focus:ring-sage-500">' +
+                    '<span class="text-xs text-sage-600 font-medium">×' + (Math.round(ratio * 100) / 100) + '</span>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="flex flex-wrap items-center gap-1.5">' +
+                  multButtons +
+                  '<button type="button" onclick="openRecipeModal(\'' + rec.id + '\')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-sage-100 text-sage-700 border border-sage-200 text-xs font-semibold transition">Sửa</button>' +
+                  '<button type="button" onclick="deleteRecipe(\'' + rec.id + '\')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-red-50 text-red-600 border border-sage-200 text-xs font-semibold transition">Xóa</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="overflow-x-auto">' +
+                '<table class="w-full text-left border-collapse">' +
+                  '<thead><tr class="bg-white text-[11px] uppercase tracking-wider text-sage-500 border-b border-sage-200">' +
+                    '<th class="py-2 px-4 font-semibold">Nguyên liệu</th>' +
+                    '<th class="py-2 px-3 font-semibold text-right">Chuẩn (' + base + 'g)</th>' +
+                    '<th class="py-2 px-4 font-semibold text-right text-sage-700 bg-sage-50/60">Cần dùng (' + currentGrams + 'g)</th>' +
+                  '</tr></thead>' +
+                  '<tbody>' + rowsHtml + '</tbody>' +
+                  '<tfoot><tr class="border-t-2 border-sage-200 bg-sage-50 font-bold text-sm">' +
+                    '<td class="py-2.5 px-4 text-sage-900">Tổng khối lượng (g)</td>' +
+                    '<td class="py-2.5 px-3 text-right text-sage-600">' + formatNum(totalBase) + ' g</td>' +
+                    '<td class="py-2.5 px-4 text-right text-sage-900">' + formatNum(totalScaled) + ' g</td>' +
+                  '</tr></tfoot>' +
+                '</table>' +
+              '</div>' +
+              stepsHtml +
+            '</div>';
+        }
 
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="bg-white text-[11px] uppercase tracking-wider text-sage-500 border-b border-sage-200">
-                <th class="py-2.5 px-4 font-semibold">Nguyên liệu (đối chiếu kho)</th>
-                <th class="py-2.5 px-3 font-semibold text-right">Chuẩn (${base}g)</th>
-                <th class="py-2.5 px-4 font-semibold text-right text-sage-700 bg-sage-50/60">Cần dùng (${currentGrams}g)</th>
-              </tr>
-            </thead>
-            <tbody>${rowsHtml}</tbody>
-            <tfoot>
-              <tr class="border-t-2 border-sage-200 bg-sage-50 font-bold text-sm">
-                <td class="py-3 px-4 text-sage-900">Tổng khối lượng (tính theo g)</td>
-                <td class="py-3 px-3 text-right text-sage-600">${formatNum(totalBaseGrams)} g</td>
-                <td class="py-3 px-4 text-right text-sage-900">${formatNum(Math.round(totalScaled * 10) / 10)} g</td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
-        ${stepsHtml}
-      `;
+        html +=
+          '<div id="rec-card-' + rec.id + '" class="bg-white rounded-2xl border ' + (inPlan ? 'border-sage-400 ring-1 ring-sage-200' : 'border-sage-200') + ' shadow-sm overflow-hidden transition">' +
+            '<div class="px-4 py-3 flex items-center justify-between gap-2">' +
+              '<button type="button" onclick="toggleRecipeExpand(\'' + rec.id + '\')" class="flex-1 min-w-0 text-left flex items-center gap-2.5 group">' +
+                '<span class="text-sage-500 group-hover:text-sage-800 transition-transform duration-200 text-xs shrink-0 ' + (isExpanded ? 'rotate-90' : '') + '">▶</span>' +
+                '<div class="min-w-0">' +
+                  '<div class="font-bold text-sm sm:text-base text-sage-900 truncate">' + escapeHtml(rec.name) + '</div>' +
+                  '<div class="flex flex-wrap items-center gap-1.5 mt-0.5">' +
+                    '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sage-100 text-sage-800">' + escapeHtml(rec.category || 'Chả/Giò') + '</span>' +
+                    '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">⏱ ' + (rec.prepTime || 30) + ' phút</span>' +
+                    '<span class="text-[11px] text-sage-500">' + rec.ingredients.length + ' nguyên liệu</span>' +
+                  '</div>' +
+                '</div>' +
+              '</button>' +
+              '<button type="button" onclick="toggleMealPlan(\'' + rec.id + '\')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition shrink-0 ' + (inPlan ? 'bg-sage-600 text-white border-sage-600' : 'bg-sage-50 text-sage-700 border-sage-200 hover:bg-sage-100') + '">' +
+                (inPlan ? '✓ Đã chọn' : '+ Chọn nấu') +
+              '</button>' +
+            '</div>' +
+            detailHtml +
+          '</div>';
+      });
+      listEl.innerHTML = html;
     }
 
-    function selectRecipe(id) {
-      activeRecipeId = id;
-      renderRecipes();
-    }
-
-    function applyRecipeScale(recipeId, val) {
-      const rec = state.recipes.find(r => r.id === recipeId);
-      if (!rec) return;
-      const grams = Math.max(10, Number(val) || rec.baseMeat || 1000);
-      state.mealPlan[recipeId] = grams;
-      saveState();
-      renderRecipes();
-    }
-
-    function openRecipeModal(editId = null) {
+    function openRecipeModal(editId) {
       const catSel = document.getElementById('rec-category');
-      catSel.innerHTML = RECIPE_CATEGORIES.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      catSel.innerHTML = RECIPE_CATEGORIES.map(c => '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>').join('');
       const modal = document.getElementById('recipe-modal');
       if (editId) {
         const rec = state.recipes.find(r => r.id === editId);
@@ -1458,7 +1498,7 @@
         document.getElementById('rec-preptime').value = rec.prepTime || 30;
         document.getElementById('rec-basemeat').value = rec.baseMeat || 1000;
         document.getElementById('rec-desc').value = rec.desc || '';
-        document.getElementById('rec-ingredients').value = rec.ingredients.map(i => `${i.name}: ${i.grams} ${i.unit || 'g'}`).join('\n');
+        document.getElementById('rec-ingredients').value = rec.ingredients.map(i => i.name + ': ' + i.grams + ' ' + (i.unit || 'g')).join('\n');
         document.getElementById('rec-steps').value = (rec.steps || []).join('\n');
       } else {
         document.getElementById('recipe-modal-title').textContent = 'Thêm công thức mới';
@@ -1493,13 +1533,14 @@
       const rawSteps = document.getElementById('rec-steps').value.trim();
 
       const ingredients = rawIng.split('\n').map(line => {
-        const parts = line.split(':');
-        if (parts.length < 2) return null;
-        const n = parts[0].trim();
-        const match = parts.slice(1).join(':').trim().match(/^([\d.,]+)\s*(.*)$/);
-        if (!n || !match) return null;
-        const g = parseFloat(match[1].replace(',', '.'));
-        const unit = match[2].trim() || 'g';
+        const idx = line.indexOf(':');
+        if (idx === -1) return null;
+        const n = line.slice(0, idx).trim();
+        const rest = line.slice(idx + 1).trim();
+        const m = rest.match(/^([\d.,]+)\s*(.*)$/);
+        if (!n || !m) return null;
+        const g = parseFloat(m[1].replace(',', '.'));
+        const unit = m[2].trim() || 'g';
         if (isNaN(g)) return null;
         return { name: n, grams: g, unit };
       }).filter(Boolean);
@@ -1513,17 +1554,32 @@
       if (editId) {
         const rec = state.recipes.find(r => r.id === editId);
         if (rec) {
-          rec.name = name; rec.category = category; rec.prepTime = prepTime;
-          rec.baseMeat = baseMeat; rec.desc = desc; rec.ingredients = ingredients; rec.steps = steps;
+          rec.name = name;
+          rec.category = category;
+          rec.prepTime = prepTime;
+          rec.baseMeat = baseMeat;
+          rec.desc = desc;
+          rec.ingredients = ingredients;
+          rec.steps = steps;
         }
-        showToast(`Đã cập nhật "${name}"`);
+        showToast('Đã cập nhật "' + name + '"');
       } else {
         const newId = 'ct_' + Date.now();
-        state.recipes.push({ id: newId, name, category, prepTime, desc: desc || `Mốc chuẩn ${baseMeat}g.`, baseMeat, ingredients, steps });
-        activeRecipeId = newId;
+        state.recipes.push({
+          id: newId,
+          name,
+          category,
+          prepTime,
+          desc: desc || ('Mốc chuẩn ' + baseMeat + 'g.'),
+          baseMeat,
+          ingredients,
+          steps
+        });
+        recipeScales[newId] = baseMeat;
+        expandedRecipeIds.add(newId);
         filterRecipeCat = 'all';
         filterRecipeTime = 'all';
-        showToast(`Đã thêm "${name}"`);
+        showToast('Đã thêm "' + name + '"');
       }
       saveState();
       closeRecipeModal();
@@ -1535,61 +1591,58 @@
       if (!rec) return;
       state.recipes = state.recipes.filter(r => r.id !== id);
       delete state.mealPlan[id];
-      if (activeRecipeId === id && state.recipes.length > 0) activeRecipeId = state.recipes[0].id;
+      expandedRecipeIds.delete(id);
       saveState();
       renderRecipes();
-      showToast(`Đã xóa "${rec.name}"`);
+      showToast('Đã xóa "' + rec.name + '"');
     }
 
     // ==================== TAB 3: ĐI CHỢ THÔNG MINH ====================
-    function toggleShoppingCheck(key) {
-      state.shoppingChecked[key] = !state.shoppingChecked[key];
+    function markSingleItemBought(name, unit) {
+      const key = normalizeNameKey(name);
+      let stockItem = state.ingredients.find(i => normalizeNameKey(i.name) === key);
+      if (stockItem) {
+        stockItem.inStock = true;
+      } else {
+        state.ingredients.push({
+          id: 'i_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          name,
+          group: GROUPS[5],
+          unit: unit || 'g',
+          inStock: true,
+          qtyNote: ''
+        });
+      }
       saveState();
       renderShopping();
+      showToast('Đã bật "Còn" trong kho: ' + name);
     }
 
-    function markBoughtToStock() {
+    function markAllNeededBought() {
       const { needBuy } = computeShoppingPlan();
-      const showAllOut = document.getElementById('show-all-out-stock').checked;
-      let count = 0;
-
-      if (showAllOut) {
-        state.ingredients.forEach(item => {
-          if (!item.inStock && state.shoppingChecked[`stock_${item.id}`]) {
-            item.inStock = true;
-            delete state.shoppingChecked[`stock_${item.id}`];
-            count++;
-          }
-        });
-      } else {
-        needBuy.forEach(entry => {
-          if (state.shoppingChecked[entry.aggKey]) {
-            let stockItem = state.ingredients.find(i => normalizeNameKey(i.name) === normalizeNameKey(entry.name));
-            if (stockItem) {
-              stockItem.inStock = true;
-            } else {
-              state.ingredients.push({
-                id: 'i_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-                name: entry.name,
-                group: GROUPS[5],
-                unit: entry.unit || 'g',
-                inStock: true,
-                qtyNote: ''
-              });
-            }
-            delete state.shoppingChecked[entry.aggKey];
-            count++;
-          }
-        });
-      }
-
-      if (count === 0) {
-        showToast('Hãy tích chọn các món đã mua trước khi bấm');
+      if (needBuy.length === 0) {
+        showToast('Không có món nào cần mua');
         return;
       }
+      needBuy.forEach(entry => {
+        const key = normalizeNameKey(entry.name);
+        const stockItem = state.ingredients.find(i => normalizeNameKey(i.name) === key);
+        if (stockItem) {
+          stockItem.inStock = true;
+        } else {
+          state.ingredients.push({
+            id: 'i_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            name: entry.name,
+            group: GROUPS[5],
+            unit: entry.unit || 'g',
+            inStock: true,
+            qtyNote: ''
+          });
+        }
+      });
       saveState();
       renderShopping();
-      showToast(`Đã bật "Còn" trong kho cho ${count} món`);
+      showToast('Đã đánh dấu "Còn" trong kho cho ' + needBuy.length + ' món!');
     }
 
     function copyShoppingList() {
@@ -1600,8 +1653,7 @@
       }
       let text = '🛒 DANH SÁCH ĐI CHỢ BẾP VIỆT:\n';
       needBuy.forEach(item => {
-        const mark = state.shoppingChecked[item.aggKey] ? '[x]' : '[ ]';
-        text += `${mark} ${item.name} — ${formatNum(item.totalAmount)} ${item.unit}\n`;
+        text += '- ' + item.name + ': ' + formatNum(item.totalAmount) + ' ' + item.unit + '\n';
       });
       const ta = document.createElement('textarea');
       ta.value = text;
@@ -1610,7 +1662,7 @@
       try {
         document.execCommand('copy');
         showToast('Đã sao chép danh sách cho Zalo!');
-      } catch (e) {
+      } catch (err) {
         showToast('Không thể sao chép tự động');
       }
       document.body.removeChild(ta);
@@ -1619,67 +1671,31 @@
     function renderShopping() {
       const { planEntries, needBuy, haveInStock } = computeShoppingPlan();
       const showHave = document.getElementById('show-in-stock').checked;
-      const showAllOut = document.getElementById('show-all-out-stock').checked;
 
-      // Render meal plan chips
       const mpEl = document.getElementById('shopping-meal-plan');
       if (planEntries.length === 0) {
-        mpEl.innerHTML = `
-          <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div class="text-xs text-amber-900">Bạn chưa chọn <strong>Món sắp làm</strong> nào.</div>
-            <button onclick="switchTab('recipes')" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold w-fit">Chọn món ngay →</button>
-          </div>
-        `;
+        mpEl.innerHTML =
+          '<div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">' +
+            '<div class="text-xs text-amber-900">Bạn chưa chọn <strong>Món sắp làm</strong> nào.</div>' +
+            '<button type="button" onclick="switchTab(\'recipes\')" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold w-fit">Chọn món ngay →</button>' +
+          '</div>';
       } else {
         const totalMins = planEntries.reduce((s, x) => s + (x.rec.prepTime || 30), 0);
-        mpEl.innerHTML = `
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="text-xs font-semibold text-sage-700 mr-1">Món sắp làm (⏱ ~${totalMins}p):</span>
-            ${planEntries.map(({ rec, targetGrams }) => `
-              <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-sage-100 text-sage-800 border border-sage-200">${escapeHtml(rec.name.split(' - ')[0])} (${targetGrams}g)</span>
-            `).join('')}
-          </div>
-        `;
-      }
-
-      const needEl = document.getElementById('shopping-need-list');
-      const haveEl = document.getElementById('shopping-have-list');
-
-      if (showAllOut) {
-        const outItems = state.ingredients.filter(i => !i.inStock);
-        document.getElementById('shopping-subtitle').textContent = `Đang xem toàn bộ ${outItems.length} món Hết trong kho (chế độ dự trữ).`;
-        needEl.innerHTML = outItems.length === 0
-          ? `<div class="bg-white rounded-2xl border border-sage-200 p-8 text-center text-sm text-sage-600">Kho bếp đã đầy đủ, không có món nào Hết!</div>`
-          : `
-            <div class="bg-white rounded-2xl border border-sage-200 shadow-sm overflow-hidden">
-              <div class="px-4 py-2.5 bg-red-50 border-b border-red-100 font-bold text-xs sm:text-sm text-red-800">Tất cả món đang Hết trong kho (${outItems.length})</div>
-              <div>
-                ${outItems.map(item => {
-                  const key = `stock_${item.id}`;
-                  const checked = !!state.shoppingChecked[key];
-                  return `
-                    <label class="flex items-center justify-between gap-3 px-4 py-3 border-t border-sage-100 cursor-pointer hover:bg-sage-50/50">
-                      <div class="flex items-center gap-3 min-w-0">
-                        <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleShoppingCheck('${key}')" class="w-5 h-5 rounded border-sage-300 text-sage-600">
-                        <div class="min-w-0">
-                          <div class="text-sm font-medium truncate ${checked ? 'line-through text-sage-400' : 'text-sage-900'}">${escapeHtml(item.name)}</div>
-                          <div class="text-[11px] text-sage-500">${escapeHtml(item.group)}</div>
-                        </div>
-                      </div>
-                      <span class="text-xs font-semibold text-red-700 bg-red-50 px-2.5 py-0.5 rounded-full border border-red-200 shrink-0">${escapeHtml(item.unit)}</span>
-                    </label>
-                  `;
-                }).join('')}
-              </div>
-            </div>
-          `;
-        haveEl.innerHTML = '';
-        return;
+        mpEl.innerHTML =
+          '<div class="flex flex-wrap items-center gap-1.5">' +
+            '<span class="text-xs font-semibold text-sage-700 mr-1">Món sắp làm (⏱ ~' + totalMins + 'p):</span>' +
+            planEntries.map(({ rec, targetGrams }) =>
+              '<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-sage-100 text-sage-800 border border-sage-200">' + escapeHtml(rec.name.split(' - ')[0]) + ' (' + targetGrams + 'g)</span>'
+            ).join('') +
+          '</div>';
       }
 
       document.getElementById('shopping-subtitle').textContent = planEntries.length > 0
-        ? `Cần mua ${needBuy.length} món · Đã có trong kho ${haveInStock.length} món.`
+        ? 'Cần mua ' + needBuy.length + ' món · Đã có trong kho ' + haveInStock.length + ' món.'
         : 'Chọn món trong Sổ công thức để tự động tính nguyên liệu cần mua.';
+
+      const needEl = document.getElementById('shopping-need-list');
+      const haveEl = document.getElementById('shopping-have-list');
 
       if (planEntries.length === 0) {
         needEl.innerHTML = '';
@@ -1688,58 +1704,57 @@
       }
 
       if (needBuy.length === 0) {
-        needEl.innerHTML = `
-          <div class="bg-white rounded-2xl border border-emerald-200 p-8 text-center space-y-1.5">
-            <div class="text-3xl">🎉</div>
-            <p class="font-bold text-emerald-800">Đủ nguyên liệu cho toàn bộ món sắp làm!</p>
-            <p class="text-xs text-sage-600">Tất cả nguyên liệu cần dùng đều đang ở trạng thái Còn trong kho.</p>
-          </div>
-        `;
+        needEl.innerHTML =
+          '<div class="bg-white rounded-2xl border border-emerald-200 p-8 text-center space-y-1.5">' +
+            '<div class="text-3xl">🎉</div>' +
+            '<p class="font-bold text-emerald-800">Đủ nguyên liệu cho toàn bộ món sắp làm!</p>' +
+            '<p class="text-xs text-sage-600">Tất cả nguyên liệu cần dùng đều đang ở trạng thái Còn trong kho.</p>' +
+          '</div>';
       } else {
-        needEl.innerHTML = `
-          <div class="bg-white rounded-2xl border border-sage-200 shadow-sm overflow-hidden">
-            <div class="px-4 py-2.5 bg-red-50 border-b border-red-100 flex items-center justify-between">
-              <h3 class="text-xs sm:text-sm font-bold text-red-800">Danh sách cần mua (${needBuy.length})</h3>
-              <span class="text-[11px] text-red-700">Đã cộng gộp theo món sắp làm</span>
-            </div>
-            <div>
-              ${needBuy.map(item => {
-                const checked = !!state.shoppingChecked[item.aggKey];
-                return `
-                  <label class="flex items-start justify-between gap-3 px-4 py-3 border-t border-sage-100 cursor-pointer hover:bg-sage-50/50">
-                    <div class="flex items-start gap-3 min-w-0">
-                      <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleShoppingCheck('${item.aggKey.replace(/'/g, "\\'")}')" class="mt-0.5 w-5 h-5 rounded border-sage-300 text-sage-600 shrink-0">
-                      <div class="min-w-0">
-                        <div class="text-sm font-semibold ${checked ? 'line-through text-sage-400' : 'text-sage-900'}">${escapeHtml(item.name)}</div>
-                        <div class="text-[11px] text-sage-500 truncate">${escapeHtml(item.recipes.join(', '))}</div>
-                      </div>
-                    </div>
-                    <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-red-50 text-red-700 border border-red-200 shrink-0">${formatNum(item.totalAmount)} ${escapeHtml(item.unit)}</span>
-                  </label>
-                `;
-              }).join('')}
-            </div>
-          </div>
-        `;
+        let rows = '';
+        needBuy.forEach(item => {
+          const safeName = item.name.replace(/'/g, "\\'");
+          const safeUnit = item.unit.replace(/'/g, "\\'");
+          rows +=
+            '<div class="flex items-center justify-between gap-3 px-4 py-3 border-t border-sage-100 hover:bg-sage-50/50">' +
+              '<div class="min-w-0">' +
+                '<div class="text-sm font-semibold text-sage-900 truncate">' + escapeHtml(item.name) + '</div>' +
+                '<div class="text-[11px] text-sage-500 truncate">' + escapeHtml(item.recipes.join(', ')) + '</div>' +
+              '</div>' +
+              '<div class="flex items-center gap-2 shrink-0">' +
+                '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-red-50 text-red-700 border border-red-200">' + formatNum(item.totalAmount) + ' ' + escapeHtml(item.unit) + '</span>' +
+                '<button type="button" onclick="markSingleItemBought(\'' + safeName + '\', \'' + safeUnit + '\')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">Đã mua</button>' +
+              '</div>' +
+            '</div>';
+        });
+
+        needEl.innerHTML =
+          '<div class="bg-white rounded-2xl border border-sage-200 shadow-sm overflow-hidden">' +
+            '<div class="px-4 py-2.5 bg-red-50 border-b border-red-100 flex items-center justify-between">' +
+              '<h3 class="text-xs sm:text-sm font-bold text-red-800">Danh sách cần mua (' + needBuy.length + ')</h3>' +
+              '<span class="text-[11px] text-red-700">Đã cộng gộp theo món sắp làm</span>' +
+            '</div>' +
+            '<div>' + rows + '</div>' +
+          '</div>';
       }
 
       if (showHave && haveInStock.length > 0) {
-        haveEl.innerHTML = `
-          <div class="bg-white rounded-2xl border border-emerald-200 shadow-sm overflow-hidden">
-            <div class="px-4 py-2.5 bg-emerald-50 border-b border-emerald-100 font-bold text-xs sm:text-sm text-emerald-800">Đã có trong kho (${haveInStock.length})</div>
-            <div>
-              ${haveInStock.map(item => `
-                <div class="flex items-center justify-between gap-3 px-4 py-2.5 border-t border-emerald-100 text-sm">
-                  <div class="min-w-0">
-                    <div class="font-medium text-emerald-900 truncate">${escapeHtml(item.name)}</div>
-                    <div class="text-[11px] text-sage-500 truncate">${escapeHtml(item.recipes.join(', '))}</div>
-                  </div>
-                  <span class="text-xs font-semibold text-emerald-700 shrink-0">Cần ${formatNum(item.totalAmount)} ${escapeHtml(item.unit)}</span>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `;
+        let rows = '';
+        haveInStock.forEach(item => {
+          rows +=
+            '<div class="flex items-center justify-between gap-3 px-4 py-2.5 border-t border-emerald-100 text-sm">' +
+              '<div class="min-w-0">' +
+                '<div class="font-medium text-emerald-900 truncate">' + escapeHtml(item.name) + '</div>' +
+                '<div class="text-[11px] text-sage-500 truncate">' + escapeHtml(item.recipes.join(', ')) + '</div>' +
+              '</div>' +
+              '<span class="text-xs font-semibold text-emerald-700 shrink-0">Cần ' + formatNum(item.totalAmount) + ' ' + escapeHtml(item.unit) + '</span>' +
+            '</div>';
+        });
+        haveEl.innerHTML =
+          '<div class="bg-white rounded-2xl border border-emerald-200 shadow-sm overflow-hidden">' +
+            '<div class="px-4 py-2.5 bg-emerald-50 border-b border-emerald-100 font-bold text-xs sm:text-sm text-emerald-800">Đã có trong kho (' + haveInStock.length + ')</div>' +
+            '<div>' + rows + '</div>' +
+          '</div>';
       } else {
         haveEl.innerHTML = '';
       }
@@ -1752,12 +1767,12 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'backup_bep_viet_v2.json';
+      a.download = 'backup_bep_viet_v3.json';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('Đã tải file backup_bep_viet_v2.json');
+      showToast('Đã tải file backup_bep_viet_v3.json');
     }
 
     function importJSON(event) {
@@ -1771,13 +1786,20 @@
             throw new Error('Invalid format');
           }
           state.ingredients = parsed.ingredients.map(i => ({
-            ...i,
+            id: i.id || ('i_' + Math.random().toString(36).slice(2, 8)),
+            name: i.name || '',
+            group: i.group || GROUPS[0],
+            unit: i.unit || 'g',
             inStock: i.inStock !== undefined ? Boolean(i.inStock) : (i.status === 'Còn'),
             qtyNote: i.qtyNote || ''
           }));
           state.recipes = parsed.recipes.map(normalizeRecipe);
-          state.mealPlan = parsed.mealPlan && typeof parsed.mealPlan === 'object' ? parsed.mealPlan : {};
-          state.shoppingChecked = parsed.shoppingChecked && typeof parsed.shoppingChecked === 'object' ? parsed.shoppingChecked : {};
+          state.mealPlan = (parsed.mealPlan && typeof parsed.mealPlan === 'object' && !Array.isArray(parsed.mealPlan))
+            ? parsed.mealPlan
+            : {};
+          state.shoppingChecked = (parsed.shoppingChecked && typeof parsed.shoppingChecked === 'object')
+            ? parsed.shoppingChecked
+            : {};
           saveState();
           renderCategoryFilters();
           switchTab(activeTab);
@@ -1803,11 +1825,11 @@
     }
 
     function confirmReset() {
-      state.ingredients = JSON.parse(JSON.stringify(DEFAULT_INGREDIENTS));
+      state.ingredients = buildDefaultIngredients();
       state.recipes = JSON.parse(JSON.stringify(DEFAULT_RECIPES));
       state.mealPlan = {};
       state.shoppingChecked = {};
-      activeRecipeId = 'ct1';
+      expandedRecipeIds.clear();
       filterGroup = 'all';
       filterStock = 'all';
       filterRecipeCat = 'all';
@@ -1819,21 +1841,7 @@
       showToast('Đã khôi phục mặc định (kho = Hết)');
     }
 
-    // ==================== TIỆN ÍCH ====================
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-    }
-
-    function formatNum(num) {
-      return Number.isInteger(num) ? num : Number(num).toFixed(1).replace(/\.0$/, '');
-    }
-
-    // ==================== KHỞI CHẠY ====================
+    // ==================== INIT ====================
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
       updateBadges();
